@@ -97,8 +97,25 @@
     document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
   } else document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
 
-  /* ---------- Demo forms ---------- */
-  document.querySelectorAll("form#admissions-form,form#contact-form").forEach(form => form.addEventListener("submit", e => {
+  /* ---------- Admissions form: emails the enquiry to the school (js/enquiry.js) ---------- */
+  const T = (key, fallback) => (window.NODIFSi18n ? window.NODIFSi18n.t(key, fallback) : fallback) || fallback;
+  document.querySelectorAll("form#admissions-form").forEach(form => form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const status = form.querySelector(".form-status");
+    const button = form.querySelector('button[type="submit"]');
+    const say = (text, state) => { if (status) { status.textContent = text; status.dataset.state = state; } };
+    if (!window.NODIFSenquiry) return say(T("form.failed", "Sorry, your enquiry could not be sent. Please try again, or contact the school by WhatsApp or email."), "error");
+    const f = new FormData(form);
+    if (button) button.disabled = true;
+    say(T("form.sending", "Sending your enquiry…"), "sending");
+    const ok = await window.NODIFSenquiry.send({ name: f.get("name"), email: f.get("email"), grade: f.get("grade"), message: f.get("message"), source: "Admissions form" });
+    if (button) button.disabled = false;
+    if (ok) { form.reset(); say(T("form.sent", "Thank you. Your enquiry has been sent to the school. We will reply to the email address you gave."), "ok"); }
+    else say(T("form.failed", "Sorry, your enquiry could not be sent. Please try again, or contact the school by WhatsApp or email."), "error");
+  }));
+
+  /* ---------- Contact form (still a demonstration: shows a thank-you, sends nothing) ---------- */
+  document.querySelectorAll("form#contact-form").forEach(form => form.addEventListener("submit", e => {
     e.preventDefault();
     const status = form.querySelector(".form-status");
     if (status) status.textContent = window.NODIFSi18n ? window.NODIFSi18n.t("form.thanks", "Thank you. Your details have been recorded for this demo. Please contact the school directly to submit a real enquiry.") : "Thank you.";

@@ -21,7 +21,7 @@
 
   /* topics, with keywords in English, French, Kiswahili, Lingala and Luganda (accents are ignored when matching) */
   const TOPICS = [
-    { id: "apply", keys: ["apply", "admission", "enrol", "enroll", "register", "application", "document", "requirement", "postul", "inscri", "candidat", "dossier", "omba", "ombi", "uandikishaji", "jiunge", "nyaraka", "kosenga", "bosengi", "kokota", "saba", "okwewandiisa", "okwewandiika"] },
+    { id: "apply", keys: ["apply", "admission", "enquir", "inquir", "demande", "enrol", "enroll", "register", "application", "document", "requirement", "postul", "inscri", "candidat", "dossier", "omba", "ombi", "uandikishaji", "jiunge", "nyaraka", "kosenga", "bosengi", "kokota", "saba", "okwewandiisa", "okwewandiika"] },
     { id: "programs", keys: ["program", "grade", "level", "class", "maternelle", "primaire", "college", "lycee", "primary", "secondary", "nursery", "curriculum", "academics", "niveau", "classe", "cours", "enseignement", "masomo", "darasa", "mtaala", "programu", "mateya", "kelasi", "ebyenjigiriza", "ebisomesebwa"] },
     { id: "fees", keys: ["fee", "tuition", "price", "cost", "payment", "how much", "frais", "scolarite", "tarif", "prix", "cout", "combien", "paiement", "ada", "bei", "gharama", "malipo", "mbongo", "talo", "kofuta", "ssente", "omuwendo", "okusasula"] },
     { id: "location", keys: ["where", "location", "address", "located", "direction", "kampala", "map", "ou est", "ou se trouve", "adresse", "emplacement", "situe", "carte", "localisation", "wapi", "anwani", "mahali", "ramani", "esika", "adrese", "karte", "musangibwa", "ekifo", "endagiriro", "maapu"] },
@@ -64,7 +64,7 @@
       text: [T("chat.r.apply"), "",
         ...range(4).map(n => `${n}. ${T(`adm.s${n}t`)} — ${T(`adm.s${n}d`)}`), "",
         T("adm.prepTitle"), ...range(5).map(n => `• ${T(`adm.r${n}`)}`)].join("\n"),
-      links: [page("admissions.html#admissions-form", "nav.admissions", "Admissions"), whatsappLink()]
+      links: [["#enquiry", "chat.enquire", "Send an enquiry here"], page("admissions.html#admissions-form", "nav.admissions", "Admissions"), whatsappLink()]
     }),
     programs: () => ({
       text: [T("chat.r.programs"), "",
@@ -190,6 +190,55 @@
     }
     const showError = text => { error.hidden = false; error.textContent = text; };
 
+    /* ----- enquiry inside the chat: name → email → school level → message → confirm → emailed to the school ----- */
+    const LEVELS = ["Maternelle", "Primaire", "Collège", "Lycée"];
+    let flow = null;
+    const chips = list => {
+      quickEl.innerHTML = list.map(([value, label]) => `<button type="button" data-flow="${value}">${label}</button>`).join("");
+      quickEl.hidden = !list.length;
+    };
+    const ask = (key, fallback, extra) => addMessage("bot", (extra ? extra + "\n\n" : "") + T(key, fallback) + "?");
+    function startEnquiry() {
+      flow = { step: "name", data: {} };
+      chips([]);
+      ask("adm.fName", "Parent or guardian name", T("adm.formTitle", "Request admissions information"));
+      input.focus();
+    }
+    async function enquiryStep(text, chip) {
+      const d = flow.data;
+      if (flow.step === "name") { d.name = text; flow.step = "email"; ask("adm.fEmail", "Email address"); }
+      else if (flow.step === "email") {
+        if (!window.NODIFSenquiry || !window.NODIFSenquiry.validEmail(text)) { addMessage("bot", T("chat.badEmail", "That email address does not look right. Please type it again.")); return; }
+        d.email = text; flow.step = "grade";
+        ask("adm.fGrade", "Grade of interest");
+        chips(LEVELS.map(l => [l, l]));
+      }
+      else if (flow.step === "grade") { d.grade = text; flow.step = "message"; chips([]); ask("adm.fMessage", "Message", T("adm.phMessage", "Tell us how we can help")); }
+      else if (flow.step === "message") {
+        d.message = text; flow.step = "confirm";
+        addMessage("bot", [`${T("adm.fName", "Name")}: ${d.name}`, `${T("adm.fEmail", "Email")}: ${d.email}`, `${T("adm.fGrade", "Grade")}: ${d.grade}`, `${T("adm.fMessage", "Message")}: ${d.message}`, "", T("chat.confirm", "Shall I send this to the school?")].join("\n"));
+        chips([["yes", T("chat.yes", "Yes, send it")], ["no", T("chat.no", "Cancel")]]);
+      }
+      else if (flow.step === "confirm") {
+        const yes = chip === "yes" || /^(yes|y|ok|okay|send|oui|ndiyo|ee|iyo|yee)\b/.test(norm(text));
+        const data = flow.data;
+        flow = null;
+        chips([]);
+        if (!yes) { addMessage("bot", T("chat.cancelled", "No problem, nothing was sent.")); showSuggestions(); return; }
+        const wait = addMessage("bot", T("form.sending", "Sending your enquiry…"));
+        const ok = await window.NODIFSenquiry.send(Object.assign({ source: "Chat assistant" }, data));
+        wait.remove();
+        if (ok) addMessage("bot", T("form.sent", "Thank you. Your enquiry has been sent to the school. We will reply to the email address you gave."));
+        else addMessage("bot", T("form.failed", "Sorry, your enquiry could not be sent. Please try again, or contact the school by WhatsApp or email."), [whatsappLink(), [`mailto:${SCHOOL.email}`, "con.email", "Email"]]);
+        showSuggestions();
+      }
+    }
+    messages.addEventListener("click", e => {
+      if (!e.target.closest('a[href="#enquiry"]')) return;
+      e.preventDefault();
+      startEnquiry();
+    });
+
     function openChat() {
       panel.classList.add("open");
       button.setAttribute("aria-expanded", "true");
@@ -217,10 +266,10 @@
     input.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
     input.addEventListener("input", () => { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 110) + "px"; });
     quickEl.addEventListener("click", e => {
-      const b = e.target.closest("[data-quick]");
+      const b = e.target.closest("[data-quick],[data-flow]");
       if (!b) return;
       input.value = b.textContent;
-      send(b.dataset.quick);
+      send(b.dataset.quick, b.dataset.flow);
     });
 
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -244,7 +293,7 @@
       });
     } else mic.hidden = true;
 
-    async function send(topicId) {
+    async function send(topicId, chip) {
       const text = input.value.trim();
       if (!text) return;
       input.value = "";
@@ -252,6 +301,7 @@
       quickEl.hidden = true;
       error.hidden = true;
       addMessage("user", text);
+      if (flow) { await enquiryStep(text, chip); return; }
       history.push({ role: "user", content: text });
       history = history.slice(-8);
       const typing = document.createElement("div");

@@ -237,5 +237,14 @@
   "fac.compTitle": "La salle informatique",
   "fac.compCopy": "Des ordinateurs modernes où les élèves développent leurs compétences numériques, apprennent à coder et recherchent en confiance.",
   "fac.sciTitle": "Le laboratoire de sciences",
-  "fac.sciCopy": "Des expériences pratiques en biologie, chimie et physique qui transforment la curiosité en compréhension."
+  "fac.sciCopy": "Des expériences pratiques en biologie, chimie et physique qui transforment la curiosité en compréhension.",
+  "form.sending": "Envoi de votre demande…",
+  "form.sent": "Merci. Votre demande a été envoyée à l’école. Nous répondrons à l’adresse e-mail indiquée.",
+  "form.failed": "Désolé, votre demande n’a pas pu être envoyée. Veuillez réessayer ou contacter l’école par WhatsApp ou par e-mail.",
+  "chat.enquire": "Envoyer une demande ici",
+  "chat.badEmail": "Cette adresse e-mail semble incorrecte. Veuillez la saisir à nouveau.",
+  "chat.confirm": "Dois-je envoyer ceci à l’école ?",
+  "chat.yes": "Oui, envoyer",
+  "chat.no": "Annuler",
+  "chat.cancelled": "Pas de problème, rien n’a été envoyé."
 }

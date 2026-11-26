@@ -237,5 +237,14 @@
   "fac.compTitle": "The Computer Lab",
   "fac.compCopy": "Modern computers where students build digital skills, learn to code and research with confidence.",
   "fac.sciTitle": "The Science Laboratory",
-  "fac.sciCopy": "Hands-on experiments in biology, chemistry and physics that turn curiosity into understanding."
+  "fac.sciCopy": "Hands-on experiments in biology, chemistry and physics that turn curiosity into understanding.",
+  "form.sending": "Sending your enquiry…",
+  "form.sent": "Thank you. Your enquiry has been sent to the school. We will reply to the email address you gave.",
+  "form.failed": "Sorry, your enquiry could not be sent. Please try again, or contact the school by WhatsApp or email.",
+  "chat.enquire": "Send an enquiry here",
+  "chat.badEmail": "That email address does not look right. Please type it again.",
+  "chat.confirm": "Shall I send this to the school?",
+  "chat.yes": "Yes, send it",
+  "chat.no": "Cancel",
+  "chat.cancelled": "No problem, nothing was sent."
 }

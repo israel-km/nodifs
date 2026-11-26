@@ -234,5 +234,14 @@
   "fac.compTitle": "Chumba cha Kompyuta",
   "fac.compCopy": "Kompyuta za kisasa ambapo wanafunzi hujenga ujuzi wa kidijitali, hujifunza kuandika programu na kufanya utafiti kwa kujiamini.",
   "fac.sciTitle": "Maabara ya Sayansi",
-  "fac.sciCopy": "Majaribio ya vitendo katika biolojia, kemia na fizikia yanayogeuza udadisi kuwa uelewa."
+  "fac.sciCopy": "Majaribio ya vitendo katika biolojia, kemia na fizikia yanayogeuza udadisi kuwa uelewa.",
+  "form.sending": "Inatuma ombi lako…",
+  "form.sent": "Asante. Ombi lako limetumwa shuleni. Tutajibu kupitia barua pepe uliyotoa.",
+  "form.failed": "Samahani, ombi lako halikutumwa. Tafadhali jaribu tena, au wasiliana na shule kwa WhatsApp au barua pepe.",
+  "chat.enquire": "Tuma ombi hapa",
+  "chat.badEmail": "Barua pepe hiyo haionekani kuwa sahihi. Tafadhali iandike tena.",
+  "chat.confirm": "Je, nitume hili shuleni?",
+  "chat.yes": "Ndiyo, tuma",
+  "chat.no": "Ghairi",
+  "chat.cancelled": "Hakuna shida, hakuna kilichotumwa."
 }

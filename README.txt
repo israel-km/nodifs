@@ -117,3 +117,12 @@ Gallery page (photo book)
   there (keep 8 photos). It turns by itself, with scrolling, or by dragging.
 - The depth effects (cards rising in with perspective, text and photos leaning with the mouse)
   are in the "3D LAYER" part at the end of css/theme.css.
+
+Admission enquiries by email
+- js/enquiry.js sends every admission enquiry to the school inbox through FormSubmit
+  (formsubmit.co, free). The inbox address is SCHOOL_INBOX at the top of that file.
+- FIRST TIME ONLY: the first enquiry makes FormSubmit email an "Activate Form" link to that
+  inbox. Click it once. After that, enquiries arrive as normal emails; reply in Gmail to answer
+  the parent directly. The parent also gets an automatic confirmation email.
+- The Admissions form and the chat assistant ("Send an enquiry here") both use it.
+- The Contact page form is still a demonstration and sends nothing.
