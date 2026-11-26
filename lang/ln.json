@@ -149,7 +149,7 @@
   "con.detTitle": "Tobanda kosolola.",
   "con.email": "Imeli",
   "con.phone": "Telefone",
-  "con.phoneVal": "Nimero ya telefone ya eskoli ekondimisama",
+  "con.phoneVal": "+256 757 925173",
   "con.address": "Adrese",
   "con.addressVal": "Kizungu Road, Kampala, Uganda, pene na Latitude 0°",
   "con.hours": "Ngonga ya biro",
@@ -222,5 +222,17 @@
   "adm.pageTitle": "Kokota na kelasi — NODIFS",
   "con.pageTitle": "Boyokani — NODIFS",
   "np.pageTitle": "Sango mpe milulu — NODIFS",
-  "home.pageTitle": "NODIFS — Esika mokili eyei koyekola."
+  "home.pageTitle": "NODIFS — Esika mokili eyei koyekola.",
+  "fac.eyebrow": "Bisika na biso",
+  "fac.title": "Bisika esalemi mpo na koyekola.",
+  "fac.copy": "Tala kati ya bisika wapi bana na biso batángaka, basalaka mpe bamonaka makambo.",
+  "fac.lib": "Bibliotɛkɛ",
+  "fac.comp": "Eteyelo ya ordinatɛrɛ",
+  "fac.sci": "Laboratware ya siansi",
+  "fac.libTitle": "Bibliotɛkɛ",
+  "fac.libCopy": "Mabuku ya Lifalansɛ mpe Lingɛlɛ, bisika ya kimya mpo na kotánga mpe esika mpo na mwana nyonso ayekola.",
+  "fac.compTitle": "Eteyelo ya ordinatɛrɛ",
+  "fac.compCopy": "Bordinatɛrɛ ya sika epai bana bayekolaka mayele ya numerike, kokoma programe mpe koluka na elikya.",
+  "fac.sciTitle": "Laboratware ya siansi",
+  "fac.sciCopy": "Mimekano ya mosala na biolojí, shimi mpe fizíki oyo ebongolaka mposa ya koyeba na bososoli."
 }

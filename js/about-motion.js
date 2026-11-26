@@ -17,6 +17,32 @@
     let playing = !reduce;
     let hovering = false;
 
+    /* A slide plays a video when its file exists (data-video="videos/about-1.mp4");
+       otherwise the photo underneath simply stays. */
+    const videos = slides.map(slide => {
+      const src = slide.dataset.video;
+      if (!src || reduce) return null;
+      const v = document.createElement("video");
+      v.muted = true; v.loop = true; v.playsInline = true;
+      v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+      v.preload = "metadata";
+      v.addEventListener("loadeddata", () => { slide.classList.add("has-video"); syncVideos(); }, { once: true });
+      v.addEventListener("error", () => v.remove(), { once: true });
+      const [from, to] = (slide.dataset.clip || "").split(",").map(Number);
+      v.clipStart = from > 0 ? from : 0;
+      if (to > v.clipStart) v.addEventListener("timeupdate", () => { if (v.currentTime >= to) v.currentTime = v.clipStart; });
+      v.src = v.clipStart ? src + "#t=" + v.clipStart : src;
+      slide.appendChild(v);
+      return v;
+    });
+    function syncVideos() {
+      videos.forEach((v, k) => {
+        if (!v || !v.isConnected) return;
+        if (k === index && !root.classList.contains("is-paused")) v.play().catch(() => {});
+        else v.pause();
+      });
+    }
+
     const T = (key, fallback, vars) => (window.NODIFSi18n ? window.NODIFSi18n.t(key, fallback, vars) : fallback);
     const ui = document.createElement("div");
     ui.className = "container slideshow-ui";
@@ -55,6 +81,7 @@
       root.classList.toggle("is-manual", !playing);
       playBtn.classList.toggle("is-off", !playing);
       labels();
+      syncVideos();
     }
 
     function show(n, first) {
@@ -84,6 +111,9 @@
       caption.classList.remove("swap");
       void caption.offsetWidth;
       caption.classList.add("swap");
+      const vid = videos[index];
+      if (vid && vid.isConnected) { try { vid.currentTime = vid.clipStart || 0; } catch (_) { /* not loaded yet */ } }
+      syncVideos();
     }
 
     /* the progress bar's own CSS animation is the timer, so pause/hover stay perfectly in sync */

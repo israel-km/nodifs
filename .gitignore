@@ -1,0 +1,5 @@
+# The full school film is 522 MB: far over GitHub's 100 MB file limit. The site uses the short clips instead.
+videos/NODIFS_English.mp4
+
+node_modules/
+.claude/

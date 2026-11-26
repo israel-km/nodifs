@@ -149,7 +149,7 @@
   "con.detTitle": "Tuanze mazungumzo.",
   "con.email": "Barua pepe",
   "con.phone": "Simu",
-  "con.phoneVal": "Namba ya simu ya shule itathibitishwa",
+  "con.phoneVal": "+256 757 925173",
   "con.address": "Anwani",
   "con.addressVal": "Kizungu Road, Kampala, Uganda, karibu na Latitudo 0°",
   "con.hours": "Saa za ofisi",
@@ -222,5 +222,17 @@
   "adm.pageTitle": "Uandikishaji — NODIFS",
   "con.pageTitle": "Mawasiliano — NODIFS",
   "np.pageTitle": "Habari na Matukio — NODIFS",
-  "home.pageTitle": "NODIFS — Ambapo dunia huja kujifunza."
+  "home.pageTitle": "NODIFS — Ambapo dunia huja kujifunza.",
+  "fac.eyebrow": "Vifaa Vyetu",
+  "fac.title": "Nafasi zilizojengwa kwa kujifunza.",
+  "fac.copy": "Tazama ndani ya maeneo ambako wanafunzi wetu husoma, huunda na kugundua.",
+  "fac.lib": "Maktaba",
+  "fac.comp": "Chumba cha Kompyuta",
+  "fac.sci": "Maabara ya Sayansi",
+  "fac.libTitle": "Maktaba",
+  "fac.libCopy": "Rafu za vitabu vya Kifaransa na Kiingereza, sehemu tulivu za kusoma na nafasi kwa kila mwanafunzi kujifunza.",
+  "fac.compTitle": "Chumba cha Kompyuta",
+  "fac.compCopy": "Kompyuta za kisasa ambapo wanafunzi hujenga ujuzi wa kidijitali, hujifunza kuandika programu na kufanya utafiti kwa kujiamini.",
+  "fac.sciTitle": "Maabara ya Sayansi",
+  "fac.sciCopy": "Majaribio ya vitendo katika biolojia, kemia na fizikia yanayogeuza udadisi kuwa uelewa."
 }

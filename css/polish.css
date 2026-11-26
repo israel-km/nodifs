@@ -1,0 +1,93 @@
+/* NODIFS – finishing layer: menu dropdowns, borders and frames.
+   Loaded after style.css / pages.css on every page. */
+
+/* =====================================================================
+   1. MENU DROPDOWNS
+   ===================================================================== */
+.main-nav a{gap:5px}
+.nav-caret{width:14px;height:14px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.nav-item.has-dropdown:hover>a .nav-caret,.nav-item.has-dropdown:focus-within>a .nav-caret{transform:rotate(180deg)}
+.nav-sub-toggle{display:none}
+
+.nav-dropdown{top:calc(100% + 7px);left:-18px;min-width:280px;padding:13px 10px 10px;border:1px solid #dfe4ef;border-radius:14px;box-shadow:0 24px 50px rgba(10,29,77,.17),0 2px 6px rgba(10,29,77,.05);transform:translateY(12px) scale(.97);transform-origin:top left;transition:opacity .25s,transform .32s cubic-bezier(.2,.7,.2,1),visibility .25s}
+.nav-dropdown:before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}                 /* keeps the menu open while the mouse crosses the gap */
+.nav-dropdown:after{content:"";position:absolute;left:16px;right:16px;top:-1px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--blue) 0 33.3%,#dfe5f3 33.3% 66.6%,var(--red) 66.6%)}
+.nav-dropdown a{display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:9px;font-size:.86rem;font-weight:600;color:#37425a;opacity:0;transform:translateX(-10px);
+ transition:opacity .3s,transform .35s cubic-bezier(.2,.7,.2,1),background .2s,color .2s}
+.nav-dropdown a:before{content:"";width:7px;height:7px;flex-shrink:0;border-radius:50%;background:#cbd5ed;transition:background .2s,transform .35s cubic-bezier(.3,1.7,.5,1)}
+.nav-item.has-dropdown:hover .nav-dropdown a,.nav-item.has-dropdown:focus-within .nav-dropdown a{opacity:1;transform:none;transition-delay:calc(var(--n,0) * 55ms + 70ms),calc(var(--n,0) * 55ms + 70ms),0s,0s}
+.nav-dropdown a:hover,.nav-dropdown a:focus-visible{background:#f1f4fb;color:var(--blue);padding-left:14px;outline:none}
+.nav-dropdown a:hover:before,.nav-dropdown a:focus-visible:before{background:var(--red);transform:scale(1.5)}
+.nav-dropdown a+a{margin-top:2px}
+
+/* phones: each sub-menu opens with its own arrow button */
+@media(max-width:720px){
+ .nav-item{display:grid;grid-template-columns:1fr auto;align-items:center;height:auto}
+ .nav-item>a .nav-caret{display:none}
+ .nav-sub-toggle{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);cursor:pointer;transition:background .2s,color .2s}
+ .nav-sub-toggle .nav-caret{width:18px;height:18px}
+ .nav-item.open .nav-sub-toggle{background:var(--navy);border-color:var(--navy);color:#fff}
+ .nav-item.open .nav-sub-toggle .nav-caret{transform:rotate(180deg)}
+ .nav-dropdown{grid-column:1/-1;display:none;position:static;min-width:0;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;border-left:3px solid var(--red);border-radius:0;margin:2px 0 8px 10px;padding:0 0 0 4px}
+ .nav-dropdown:before,.nav-dropdown:after{display:none}
+ .nav-item.open .nav-dropdown{display:block;animation:sub-open .3s cubic-bezier(.2,.7,.2,1)}
+ .nav-dropdown a{opacity:1;transform:none;padding:11px 12px;white-space:normal}
+}
+@keyframes sub-open{from{opacity:0;transform:translateY(-8px)}}
+
+/* =====================================================================
+   2. BORDERS AND FRAMES
+   ===================================================================== */
+@property --frame-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes frame-spin{to{--frame-angle:360deg}}
+@keyframes line-flow{to{background-position:200% 0}}
+
+/* header: a flowing navy–blue–red line under the menu; footer: tricolour band */
+.site-header{border-bottom:0}
+.site-header:after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;z-index:-1;background:linear-gradient(90deg,var(--blue),var(--bright),var(--red),var(--bright),var(--blue));background-size:200% 100%;animation:line-flow 9s linear infinite}
+.topbar{border-bottom:1px solid #ffffff1c}
+.site-footer{border-top:5px solid;border-image:linear-gradient(90deg,var(--blue) 0 33.3%,#fff 33.3% 66.6%,var(--red) 66.6%) 1}
+
+/* section titles: small lines beside the label, a bar under the heading that grows in */
+.section-heading .eyebrow,.section-title-row .eyebrow,.mission-copy .eyebrow{display:inline-flex;align-items:center;gap:12px}
+.section-heading .eyebrow:before,.section-title-row .eyebrow:before,.mission-copy .eyebrow:before,.section-heading.centered .eyebrow:after{content:"";width:30px;height:2px;border-radius:2px;background:currentColor;opacity:.55}
+.section-heading h2:after,.section-title-row h2:after{content:"";display:block;width:68px;height:4px;border-radius:4px;margin-top:16px;background:linear-gradient(90deg,var(--red),var(--bright));transform-origin:left;transition:transform .9s .35s cubic-bezier(.2,.7,.2,1)}
+.section-heading.centered h2:after{margin-inline:auto;transform-origin:center}
+.m-js .reveal:not(.visible) h2:after,.m-js [data-m]:not(.m-in) h2:after,.js .anim:not(.in) h2:after{transform:scaleX(0)}
+
+/* cards: crisp double-line edge, with a colour bar that draws across the top on hover */
+.stat-card,.program-card,.steps-grid article,.news-card,.news-row,.faculty-card,.team-card,.contact-detail{border:1px solid #dfe4ef;box-shadow:0 0 0 4px #f4f6fb,0 8px 24px rgba(10,29,77,.05)}
+.steps-grid article{background:#fff}
+.contact-detail{padding:16px 18px;border-radius:14px;background:#fff;margin:14px 0;transition:border-color .3s,box-shadow .3s,transform .3s}
+.contact-detail:hover{border-color:#cbd5ed;transform:translateX(6px)}
+.stat-card,.program-card,.steps-grid article,.news-card,.faculty-card{position:relative;overflow:hidden}
+.stat-card:before,.program-card:before,.steps-grid article:before,.news-card:before,.faculty-card:before{content:"";position:absolute;z-index:1;left:0;top:0;width:100%;height:4px;background:linear-gradient(90deg,var(--red),var(--bright));transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.stat-card:hover:before,.program-card:hover:before,.steps-grid article:hover:before,.news-card:hover:before,.faculty-card:hover:before{transform:scaleX(1)}
+.news-row{border-left:4px solid var(--blue)}
+.news-row:hover{border-left-color:var(--red)}
+.stat-card{border-left:4px solid var(--blue)}
+.stat-card:nth-child(even){border-left-color:var(--red)}
+.checklist p{border-bottom:1px dashed #cfd6e4}
+.language-chips span,.filter-chip{border:1px solid #d5ddef}
+
+/* featured frames: a light travels around the edge */
+.form-card,.campus-map,.fac-video,.map-placeholder{border:2px solid transparent;animation:frame-spin 7s linear infinite}
+.form-card{background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--frame-angle),#e1e6f0 0 58%,var(--bright),var(--red),#e1e6f0) border-box}
+.campus-map{background:linear-gradient(#f7f1e6,#f7f1e6) padding-box,conic-gradient(from var(--frame-angle),#eadfcb 0 58%,var(--bright),var(--red),#eadfcb) border-box;box-shadow:0 0 0 6px #fbf8f1,0 18px 44px rgba(10,29,77,.08)}
+.fac-video{background:linear-gradient(#000,#000) padding-box,conic-gradient(from var(--frame-angle),#fff 0 58%,var(--bright),var(--red),#fff) border-box;box-shadow:0 0 0 6px #fff,var(--shadow)}
+.map-placeholder{background:linear-gradient(#eef0f3,#eef0f3) padding-box,conic-gradient(from var(--frame-angle),#dfe4ef 0 58%,var(--bright),var(--red),#dfe4ef) border-box;animation-duration:9s}
+
+/* photos inside the map cards and the team photos */
+.building{border:1px solid #dcdccf;box-shadow:0 0 0 4px #ffffffb0,0 10px 26px #10244d1c}
+.building-img{border:1px solid #e3e6ee}
+.team-photo{border-bottom:4px solid;border-image:linear-gradient(90deg,var(--blue),var(--red)) 1}
+
+/* hero ticker and call-to-action band edges */
+.ticker{border-top:1px solid #ffffff38;box-shadow:inset 0 3px 0 -1px #e6394680}
+.cta-band{border-block:4px solid;border-image:linear-gradient(90deg,var(--red),#ff9aa1,var(--bright),var(--red)) 1}
+.btn-white{box-shadow:0 0 0 4px #ffffff33}
+.btn-red{box-shadow:0 0 0 4px #e6394626,0 8px 20px #e6394630}
+
+@media(prefers-reduced-motion:reduce){
+ .site-header:after,.form-card,.campus-map,.fac-video,.map-placeholder{animation:none!important}
+}

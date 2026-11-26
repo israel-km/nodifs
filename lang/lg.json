@@ -149,7 +149,7 @@
   "con.detTitle": "Tutandike okwogera.",
   "con.email": "Email",
   "con.phone": "Essimu",
-  "con.phoneVal": "Nnamba y’essimu y’essomero ejja kukakasibwa",
+  "con.phoneVal": "+256 757 925173",
   "con.address": "Endagiriro",
   "con.addressVal": "Kizungu Road, Kampala, Uganda, okumpi ne Latitude 0°",
   "con.hours": "Essaawa z’ekitongole",
@@ -222,5 +222,17 @@
   "adm.pageTitle": "Okwewandiisa — NODIFS",
   "con.pageTitle": "Tukwasagane — NODIFS",
   "np.pageTitle": "Amawulire n’Emikolo — NODIFS",
-  "home.pageTitle": "NODIFS — Aw’ensi ejja okuyiga."
+  "home.pageTitle": "NODIFS — Aw’ensi ejja okuyiga.",
+  "fac.eyebrow": "Ebifo Byaffe",
+  "fac.title": "Ebifo ebyaterekebwa okuyigirwamu.",
+  "fac.copy": "Weetegereze munda mu bifo abayizi baffe gye basomera, gye bakolera era gye bazuulira.",
+  "fac.lib": "Laabulale",
+  "fac.comp": "Ekisenge ky'Kompyuta",
+  "fac.sci": "Laabu y'Ebyasayansi",
+  "fac.libTitle": "Laabulale",
+  "fac.libCopy": "Ebitabo by'Oluf'ransa n'Oluzungu, ebifo ebisirise eby'okusomeramu n'ekifo buli muyizi w'ayinza okuyigira.",
+  "fac.compTitle": "Ekisenge ky'Kompyuta",
+  "fac.compCopy": "Kompyuta ez'omulembe abayizi mwe bayigira obukugu obw'ekikugu, okuwandiika pulogulaamu n'okunoonyereza nga bakakasa.",
+  "fac.sciTitle": "Laabu y'Ebyasayansi",
+  "fac.sciCopy": "Okugezesa mu biramu, kemiko ne fisiiki okufuula okwagala okumanya okutegeera."
 }

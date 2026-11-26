@@ -19,8 +19,9 @@ Optional Node backend
 5. Run: node server.js and open http://localhost:3000.
 
 WhatsApp
-Replace NODIFS_WHATSAPP in js/whatsapp.js with the school's real number,
-including country code, without a plus sign or spaces.
+The green WhatsApp button opens a chat with +256 757 925173 through the WhatsApp link API
+(https://api.whatsapp.com/send?phone=...). To change the number, edit NODIFS_WHATSAPP in
+js/whatsapp.js: country code first, without a plus sign or spaces.
 
 Important launch checks
 - Replace info@nodifs.example, placeholder phone details, and the WhatsApp number
@@ -69,3 +70,50 @@ Languages (whole site)
   Flat transparent versions of the logo: images/logo/nodifs-crest.svg and images/logo/nodifs-logo.svg.
 - Three.js 0.180 is stored in js/vendor/three (MIT licence), so no outside service is needed.
 - Visitors who prefer reduced motion see a still 3D crest; browsers without WebGL see the flat logo.
+
+Site-wide animations
+- css/motion.css and js/motion.js add the motion on Home, Academics, Admissions, Contact and News
+  (hero text entrance, scroll reveals, counting numbers, tilting cards, campus map, page cross-fade).
+  The About and Our Teams pages keep their own css/about-motion.css and js/about-motion.js.
+- To animate a new block as it scrolls into view, add one line near the other group(...) / each(...)
+  calls in js/motion.js, e.g. group(".my-grid", "up")  -> types: up, left, right, zoom, pop.
+- Visitors who ask their device to reduce motion see the still site.
+- To switch everything off, remove the motion.css link and the two motion scripts from a page's <head>.
+
+Background videos
+- The About slideshow and the home page hero play a video instead of the photo when the file
+  exists in videos/ (about-1.mp4 ... about-5.mp4, home-hero.mp4). See videos/PUT-VIDEOS-HERE.txt.
+- Each About slide names its video in about.html: <figure class="slide" data-video="videos/about-1.mp4">.
+
+Menu dropdowns, borders and frames
+- css/polish.css styles the menu dropdowns and all borders/frames (cards, forms, map, footer).
+- Menu items and their dropdown links are the "nav" list at the top of js/main.js.
+
+Dark theme (current look of the whole site)
+- css/theme.css is loaded last on every page and sets the dark look, the fixed logo, the red menu
+  button, the full-screen menu, the opening loader and the striped NODIFS wordmark in the footer.
+  The two accent colours are at the very top of that file (--accent and --sky).
+- js/theme.js runs the loader (shown once per visit) and the scroll effects on the home page.
+- The menu and footer are built in js/main.js (edit the "nav" list there to change menu links).
+- Home page sections, in order (index.html): full-screen opening, statement that lights up,
+  sticky school stages, explore rows, facilities, mission numbers, word list, news, call to action.
+- To go back to the earlier light design, remove the theme.css link and the theme.js script from
+  each page's <head> and restore the previous js/main.js and index.html.
+
+Gallery page (photo book)
+- gallery.html shows a book that turns its own pages, plus a moving strip of photos.
+  To change the photos, edit the <img> list inside <div class="x-book" data-book> in gallery.html
+  (and the same list in the x-strip block). Script: js/book.js.
+
+Gallery page (photo book)
+- gallery.html shows a book that turns its own pages, plus a moving strip of photos.
+  To change the photos, edit the <img> list inside <div class="x-book" data-book> in gallery.html
+  (and the same list in the x-strip block). Script: js/book.js.
+
+3D layer
+- js/world3d.js draws the 3D globe on the home page (<div data-world3d>): it opens on Kampala and
+  sends light trails around the world. Uses the Three.js copy in js/vendor/three, nothing online.
+- The 3D photo ring on the home page is the <div data-ring> block in index.html; change its photos
+  there (keep 8 photos). It turns by itself, with scrolling, or by dragging.
+- The depth effects (cards rising in with perspective, text and photos leaning with the mouse)
+  are in the "3D LAYER" part at the end of css/theme.css.

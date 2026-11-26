@@ -5,39 +5,86 @@
 <meta name="description" content="Nova Dhech International French School — bilingual French-English learning in Kampala, Uganda.">
 <title data-i18n="home.pageTitle">NODIFS — Where the world comes to learn</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/pages.css"><link rel="stylesheet" href="css/chat.css"><link rel="stylesheet" href="css/logo3d.css">
-<script defer src="js/i18n.js"></script><script defer src="js/main.js"></script><script defer src="js/news.js"></script><script defer src="js/whatsapp.js"></script><script defer src="js/chat.js"></script><script type="module" src="js/logo3d.js"></script>
-</head>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261126c"><link rel="stylesheet" href="css/pages.css?v=20261126c"><link rel="stylesheet" href="css/chat.css?v=20261126c"><link rel="stylesheet" href="css/logo3d.css?v=20261126c">
+<script defer src="js/i18n.js?v=20261126c"></script><script defer src="js/main.js?v=20261126c"></script><script defer src="js/news.js?v=20261126c"></script><script defer src="js/whatsapp.js?v=20261126c"></script><script defer src="js/chat.js?v=20261126c"></script><script defer src="js/facilities.js?v=20261126c"></script><script type="module" src="js/logo3d.js?v=20261126c"></script><script type="module" src="js/world3d.js?v=20261126c"></script>
+<link rel="stylesheet" href="css/polish.css?v=20261126c"><link rel="stylesheet" href="css/motion.css?v=20261126c"><link rel="stylesheet" href="css/theme.css?v=20261126c"><script>(function(d){var r=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!r)d.classList.add("m-js");try{if(!r&&!sessionStorage.getItem("nodifs_seen"))d.classList.add("x-loading")}catch(e){}})(document.documentElement)</script><script defer src="js/motion.js?v=20261126c"></script><script defer src="js/theme.js?v=20261126c"></script></head>
 <body>
 <div id="site-topbar"></div><div id="site-header"></div>
 <main>
-<section class="hero">
-<img class="hero-art" src="images/School.JPG" alt="">
-<div class="hero-crest" data-logo3d data-theme="dark" data-label="NODIFS crest"></div>
-<div class="hero-content container"><p class="eyebrow" data-i18n="hero.eyebrow">Bilingual · International · Since 2005</p><h1 data-i18n="hero.title">Where the world comes to learn.</h1><p class="hero-copy" data-i18n="hero.copy">A welcoming international community where French and English open doors to discovery, confidence and opportunity.</p><div class="hero-actions"><a class="btn btn-red" href="admissions.html" data-i18n="hero.apply">Begin Admission</a><a class="btn btn-ghost" href="#campus" data-i18n="hero.explore">Explore Campus →</a></div></div>
-<div class="ticker"><strong data-i18n="hero.announcements">Announcements</strong><div class="ticker-window"><div class="ticker-track" id="news-ticker"><span data-i18n="home.tickerLoading">Loading school announcements…</span></div></div></div>
+<!-- 1. Full-screen opening: photo (or videos/home-hero.mp4 when present) -->
+<section class="hero x-hero">
+<img class="hero-art" src="images/hero-logo.jpg" alt="">
+<div class="x-hero-grid">
+<h1 data-i18n="hero.title">Where the world comes to learn.</h1>
+<a class="x-more" href="#statement"><span data-i18n="hero.explore">Explore Campus →</span></a>
+</div>
+<div class="x-hero-foot"><p class="x-label" data-i18n="hero.eyebrow">Bilingual · International · Since 2005</p><p data-i18n="hero.copy">A welcoming international community where French and English open doors to discovery, confidence and opportunity.</p><a class="btn btn-red" href="admissions.html" data-i18n="hero.apply">Begin Admission</a></div>
 </section>
-<section class="section campus-section" id="campus"><div class="container"><div class="section-heading centered reveal"><p class="eyebrow" data-i18n="campus.eyebrow">Explore the Campus</p><h2 data-i18n="campus.title">Wander the grounds.</h2><p data-i18n="campus.copy">Find your place in a school community built for curiosity and growth.</p></div>
-<div class="campus-map reveal"><svg class="map-art" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1200" height="620" fill="#f7f1e6"/><path d="M-40 150 Q190 80 330 200 T650 175 T940 150 T1250 240" stroke="#e6dcc9" stroke-width="80" fill="none"/><path d="M-20 500 Q200 420 430 500 T830 450 T1240 520" stroke="#e6dcc9" stroke-width="60" fill="none"/><path d="M0 320 Q280 250 500 340 T900 300 T1250 340" stroke="#fff" stroke-width="34" fill="none"/><g fill="#c8d8b4"><circle cx="90" cy="80" r="48"/><circle cx="190" cy="130" r="32"/><circle cx="1050" cy="90" r="55"/><circle cx="1120" cy="175" r="35"/><circle cx="100" cy="540" r="58"/><circle cx="1080" cy="540" r="60"/><circle cx="940" cy="420" r="35"/><circle cx="350" cy="420" r="28"/></g><g fill="#b4c99e"><circle cx="90" cy="80" r="24"/><circle cx="1050" cy="90" r="28"/><circle cx="100" cy="540" r="30"/><circle cx="1080" cy="540" r="32"/></g></svg>
-<a class="building building-about" href="about.html">
-  <img class="building-img" src="images/home-hero.jpg" alt="">
-  <span>👥</span><b data-i18n="campus.about">About & Faculty</b><small data-i18n="campus.aboutSub">Meet our community</small></a>
-<a class="building building-academics" href="academics.html">
-  <img class="building-img" src="images/campus-academics.jpg" alt="">
-  <span>📚</span><b data-i18n="campus.academics">Academics</b><small data-i18n="campus.academicsSub">Learn without limits</small></a>
-<a class="building building-admissions" href="admissions.html">
-  <img class="building-img" src="images/campus-admissions.jpg" alt="">
-  <span>🎓</span><b data-i18n="campus.admissions">Admissions</b><small data-i18n="campus.admissionsSub">Start your journey</small></a>
-<a class="building building-news" href="news.html">
-  <img class="building-img" src="images/campus-news.jpg" alt="">
-  <span>📰</span><b data-i18n="campus.news">News & Events</b><small data-i18n="campus.newsSub">Life at NODIFS</small></a>
-<a class="building building-contact" href="contact.html">
-  <img class="building-img" src="images/campus-contact.jpg" alt="">
-  <span>📍</span><b data-i18n="campus.contact">Contact</b><small data-i18n="campus.contactSub">We are here to help</small></a>
-</div></div></section>
-<section class="section mission-section"><div class="container mission-grid"><div class="mission-copy reveal"><p class="eyebrow" data-i18n="mission.eyebrow">Our Mission</p><h2 data-i18n="mission.title">Education without borders.</h2><p data-i18n="mission.copy">At NODIFS, we nurture thoughtful, confident learners through a bilingual education that respects cultures, encourages questions and prepares students to contribute to a connected world.</p><a class="text-link" href="about.html" data-i18n="mission.link">Read our story →</a></div><div class="stats-grid"><div class="stat-card reveal"><strong>1,200+</strong><span data-i18n="stat.students">Students</span></div><div class="stat-card reveal"><strong>42</strong><span data-i18n="stat.nationalities">Nationalities</span></div><div class="stat-card reveal"><strong>98%</strong><span data-i18n="stat.pass">Bac pass rate</span></div><div class="stat-card reveal"><strong>20+</strong><span data-i18n="stat.years">Years of excellence</span></div></div></div></section>
+<div class="ticker"><strong data-i18n="hero.announcements">Announcements</strong><div class="ticker-window"><div class="ticker-track" id="news-ticker"><span data-i18n="home.tickerLoading">Loading school announcements…</span></div></div></div>
+
+<!-- 2. Statement: the words light up while scrolling -->
+<section class="x-statement" id="statement"><div class="x-world" data-world3d aria-hidden="true"></div><div class="x-wrap">
+<p class="x-lit" data-i18n="mission.copy">At NODIFS, we nurture thoughtful, confident learners through a bilingual education that respects cultures, encourages questions and prepares students to contribute to a connected world.</p>
+<a class="x-kicker" href="about.html"><span data-i18n="mission.link">Read our story →</span></a>
+</div></section>
+
+<!-- 3. School stages: the panel stays in place while the four stages change -->
+<section class="x-stages x-light" id="stages">
+<div class="x-wrap x-stages-head"><p class="x-label" data-i18n="acad.pathEyebrow">Learning pathways</p><h2 data-i18n="acad.pathTitle">Every stage matters.</h2></div>
+<div class="x-stages-track"><div class="x-stages-sticky"><div class="x-wrap x-stages-grid">
+<div class="x-rail" aria-hidden="true"><i></i><b></b><b></b><b></b><b></b></div>
+<div class="x-stage-texts"><article class="x-stage"><p class="x-stage-no"><b>1.0</b><span data-i18n="acad.lvl1">Early years</span></p><h3>Maternelle</h3><p data-i18n="acad.d1">Play-based discovery, communication, early numeracy and social development.</p></article><article class="x-stage"><p class="x-stage-no"><b>2.0</b><span data-i18n="acad.lvl2">Primary</span></p><h3>Primaire</h3><p data-i18n="acad.d2">Core literacy and numeracy, inquiry, creativity and confident bilingual foundations.</p></article><article class="x-stage"><p class="x-stage-no"><b>3.0</b><span data-i18n="acad.lvl3">Middle school</span></p><h3>Collège</h3><p data-i18n="acad.d3">Growing independence through subject learning, collaboration and critical thinking.</p></article><article class="x-stage"><p class="x-stage-no"><b>4.0</b><span data-i18n="acad.lvl4">Secondary</span></p><h3>Lycée</h3><p data-i18n="acad.d4">Focused academic preparation, study skills and guidance for future pathways.</p></article></div>
+<div class="x-stage-shots" aria-hidden="true"><img class="x-stage-shot" src="images/E8DD5F2B-FD4D-4B34-AE60-AAD232736814.JPG" alt="" loading="lazy"><img class="x-stage-shot" src="images/E0EE3BE6-39F1-4DD2-8FB4-1BB7F97BF2E3.JPG" alt="" loading="lazy"><img class="x-stage-shot" src="images/B24FA10E-778E-4786-AA22-E3AD9CD4114D.JPG" alt="" loading="lazy"><img class="x-stage-shot" src="images/B9AD7DE5-DB58-4D6B-8B14-90AA7DEC28D2.JPG" alt="" loading="lazy"></div>
+</div></div></div>
+<div class="x-wrap x-stages-foot"><a class="x-kicker" href="academics.html"><span data-i18n="nav.academics">Academics</span> →</a></div>
+</section>
+
+<!-- 4. Explore: big link rows -->
+<section class="x-explore" id="campus"><div class="x-wrap">
+<div class="x-head reveal"><p class="x-label" data-i18n="campus.eyebrow">Explore the Campus</p><h2 data-i18n="campus.title">Wander the grounds.</h2><p data-i18n="campus.copy">Find your place in a school community built for curiosity and growth.</p></div>
+<div class="x-rows"><a class="x-row reveal" href="about.html"><span class="x-row-no">01</span><b data-i18n="campus.about">About & Team</b><small data-i18n="campus.aboutSub">Meet our community</small><img src="images/home-hero.jpg" alt="" loading="lazy"><svg class="x-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="x-row reveal" href="academics.html"><span class="x-row-no">02</span><b data-i18n="campus.academics">Academics</b><small data-i18n="campus.academicsSub">Learn without limits</small><img src="images/campus-academics.jpg" alt="" loading="lazy"><svg class="x-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="x-row reveal" href="admissions.html"><span class="x-row-no">03</span><b data-i18n="campus.admissions">Admissions</b><small data-i18n="campus.admissionsSub">Start your journey</small><img src="images/campus-admissions.jpg" alt="" loading="lazy"><svg class="x-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="x-row reveal" href="news.html"><span class="x-row-no">04</span><b data-i18n="campus.news">News & Events</b><small data-i18n="campus.newsSub">Life at NODIFS</small><img src="images/campus-news.jpg" alt="" loading="lazy"><svg class="x-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="x-row reveal" href="contact.html"><span class="x-row-no">05</span><b data-i18n="campus.contact">Contact</b><small data-i18n="campus.contactSub">We are here to help</small><img src="images/campus-contact.jpg" alt="" loading="lazy"><svg class="x-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div></section>
+
+<!-- 5. Facilities (videos go in the videos folder) -->
+<section class="section facilities-section" id="facilities"><div class="container">
+<div class="section-heading centered reveal"><p class="eyebrow" data-i18n="fac.eyebrow">Our Facilities</p><h2 data-i18n="fac.title">Spaces built for learning.</h2><p data-i18n="fac.copy">Take a look inside the places where our students read, create and discover.</p></div>
+<div class="fac-tabs reveal" role="tablist"><button class="fac-tab active" id="tab-lib" role="tab" aria-selected="true" aria-controls="fac-lib" data-i18n="fac.lib">Library</button><button class="fac-tab" id="tab-comp" role="tab" aria-selected="false" aria-controls="fac-comp" data-i18n="fac.comp">Computer Lab</button><button class="fac-tab" id="tab-sci" role="tab" aria-selected="false" aria-controls="fac-sci" data-i18n="fac.sci">Science Laboratory</button></div>
+<div class="fac-panels reveal"><div class="fac-panel active" id="fac-lib" role="tabpanel" aria-labelledby="tab-lib">
+  <div class="fac-video"><video muted loop playsinline preload="metadata" poster="images/fac-library.jpg" aria-label="lib"><source src="videos/library.mp4" type="video/mp4"><source src="videos/library.webm" type="video/webm"></video><button class="fac-sound" type="button" aria-pressed="false" aria-label="Sound">🔊</button></div>
+  <div class="fac-text"><h3 data-i18n="fac.libTitle">The Library</h3><p data-i18n="fac.libCopy">Shelves of French and English books, calm reading corners and space for every learner to explore.</p></div>
+</div><div class="fac-panel" id="fac-comp" role="tabpanel" aria-labelledby="tab-comp" hidden>
+  <div class="fac-video"><video muted loop playsinline preload="metadata" poster="images/fac-computer-lab.jpg" aria-label="comp"><source src="videos/computer-lab.mp4" type="video/mp4"><source src="videos/computer-lab.webm" type="video/webm"></video><button class="fac-sound" type="button" aria-pressed="false" aria-label="Sound">🔊</button></div>
+  <div class="fac-text"><h3 data-i18n="fac.compTitle">The Computer Lab</h3><p data-i18n="fac.compCopy">Modern computers where students build digital skills, learn to code and research with confidence.</p></div>
+</div><div class="fac-panel" id="fac-sci" role="tabpanel" aria-labelledby="tab-sci" hidden>
+  <div class="fac-video"><video muted loop playsinline preload="metadata" poster="images/fac-science-lab.jpg" aria-label="sci"><source src="videos/science-lab.mp4" type="video/mp4"><source src="videos/science-lab.webm" type="video/webm"></video><button class="fac-sound" type="button" aria-pressed="false" aria-label="Sound">🔊</button></div>
+  <div class="fac-text"><h3 data-i18n="fac.sciTitle">The Science Laboratory</h3><p data-i18n="fac.sciCopy">Hands-on experiments in biology, chemistry and physics that turn curiosity into understanding.</p></div>
+</div></div>
+</div></section>
+
+<!-- 6. Mission and numbers under a giant sliding headline -->
+<section class="x-impact x-light">
+<div class="x-giant" aria-hidden="true"><span data-i18n="mission.eyebrow">Our Mission</span></div>
+<div class="x-wrap"><h2 class="reveal" data-i18n="mission.title">Education without borders.</h2>
+<div class="stats-grid"><div class="stat-card"><strong>1,200+</strong><span data-i18n="stat.students">Students</span></div><div class="stat-card"><strong>42</strong><span data-i18n="stat.nationalities">Nationalities</span></div><div class="stat-card"><strong>98%</strong><span data-i18n="stat.pass">Bac pass rate</span></div><div class="stat-card"><strong>20+</strong><span data-i18n="stat.years">Years of excellence</span></div></div>
+</div></section>
+
+<!-- 7. Scrolling word list with a fixed title beside it -->
+<section class="x-words"><div class="x-wrap x-words-grid">
+<h2 class="x-words-title" data-i18n="acad.langTitle">Languages open doors.</h2>
+<ul class="x-words-list"><li lang="fr">Français</li><li>English</li><li>Lingála</li><li>Kiswahili</li><li>Luganda</li><li>Maternelle</li><li>Primaire</li><li>Collège</li><li>Lycée</li><li data-i18n="about.v2t">Curiosity</li><li data-i18n="about.v3t">Respect</li><li data-i18n="about.v4t">Excellence</li><li data-i18n="about.v1t">Global-mindedness</li><li data-i18n="fac.lib">Library</li><li data-i18n="fac.comp">Computer Lab</li><li data-i18n="fac.sci">Science Laboratory</li></ul>
+<div class="x-words-copy"><p class="x-label x-accent" data-i18n="acad.langEyebrow">A multilingual community</p><p data-i18n="acad.langCopy">Our bilingual identity centres French and English, with respect for the languages spoken by our families.</p></div>
+</div></section>
+
+<!-- 3D photo ring: turns by itself, with scrolling, or by dragging -->
+<section class="x-orbit"><div class="x-wrap"><a class="x-kicker" href="gallery.html"><span data-i18n="nav.gallery">Gallery</span> →</a></div>
+<div class="x-orbit-stage" data-ring><div class="x-orbit-ring"><figure style="--k:0"><img src="images/School.JPG" alt="" loading="lazy" draggable="false"></figure><figure style="--k:1"><img src="images/E0EE3BE6-39F1-4DD2-8FB4-1BB7F97BF2E3.JPG" alt="" loading="lazy" draggable="false"></figure><figure style="--k:2"><img src="images/B24FA10E-778E-4786-AA22-E3AD9CD4114D.JPG" alt="" loading="lazy" draggable="false"></figure><figure style="--k:3"><img src="images/E8DD5F2B-FD4D-4B34-AE60-AAD232736814.JPG" alt="" loading="lazy" draggable="false"></figure><figure style="--k:4"><img src="images/Outview.JPG" alt="" loading="lazy" draggable="false"></figure><figure style="--k:5"><img src="images/B9AD7DE5-DB58-4D6B-8B14-90AA7DEC28D2.JPG" alt="" loading="lazy" draggable="false"></figure><figure style="--k:6"><img src="images/ce786ce7-38be-488e-8ce2-b7988bb9b075.JPG" alt="" loading="lazy" draggable="false"></figure><figure style="--k:7"><img src="images/home-hero.jpg" alt="" loading="lazy" draggable="false"></figure></div></div>
+</section>
+
+<!-- 8. Latest news -->
 <section class="section news-preview"><div class="container"><div class="section-title-row"><div><p class="eyebrow" data-i18n="news.eyebrow">Latest News</p><h2 data-i18n="news.title">From the campus.</h2></div><a class="text-link" href="news.html" data-i18n="news.all">All news →</a></div><div class="news-grid" id="home-news"><p class="quiet-note" data-i18n="home.newsLoading">Loading latest news…</p></div></div></section>
-<section class="cta-band"><div class="container cta-inner"><p class="eyebrow" data-i18n="cta.eyebrow">Your next chapter starts here</p><h2 data-i18n="cta.title">Ready to join NODIFS?</h2><p data-i18n="cta.copy">Applications for the 2026 school year are open. Take the first step today.</p><a class="btn btn-white" href="admissions.html" data-i18n="cta.button">Start your application</a></div></section>
+
+<!-- 9. Call to action with the 3D crest -->
+<section class="cta-band"><div class="container cta-inner x-cta"><div><p class="eyebrow" data-i18n="cta.eyebrow">Your next chapter starts here</p><h2 data-i18n="cta.title">Ready to join NODIFS?</h2><p data-i18n="cta.copy">Applications for the 2026 school year are open. Take the first step today.</p><a class="btn btn-red" href="admissions.html" data-i18n="cta.button">Start your application</a></div><div class="x-cta-crest" data-logo3d data-theme="dark" data-label="NODIFS crest"></div></div></section>
 </main><div id="site-footer"></div>
 </body></html>

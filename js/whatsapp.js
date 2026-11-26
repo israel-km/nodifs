@@ -1,6 +1,6 @@
 (() => {
-  // Replace this placeholder with the school's real WhatsApp number (country code, no +, no spaces).
-  const NODIFS_WHATSAPP = "243000000000";
+  // The school's WhatsApp number: country code first, no +, no spaces. (+256 757 925173)
+  const NODIFS_WHATSAPP = "256757925173";
   const T = (key, fallback) => (window.NODIFSi18n ? window.NODIFSi18n.t(key, fallback) : fallback);
   document.addEventListener("DOMContentLoaded", () => {
     const stack = document.createElement("div");
@@ -11,7 +11,7 @@
     a.rel = "noopener";
     a.textContent = "☏";
     const refresh = () => {
-      a.href = `https://wa.me/${NODIFS_WHATSAPP}?text=${encodeURIComponent(T("wa.msg", "Hello NODIFS, I would like to know more about the school."))}`;
+      a.href = `https://api.whatsapp.com/send?phone=${NODIFS_WHATSAPP}&text=${encodeURIComponent(T("wa.msg", "Hello NODIFS, I would like to know more about the school."))}`;
       a.setAttribute("aria-label", T("wa.aria", "Contact NODIFS on WhatsApp"));
     };
     refresh();

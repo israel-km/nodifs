@@ -1,0 +1,150 @@
+/* NODIFS – site-wide motion (used with js/motion.js)
+   Everything that hides or moves content sits behind html.m-js, which is only added
+   when the visitor has NOT asked their device to reduce motion. */
+
+/* ---------- Smooth cross-fade between pages (Chrome, Edge, Safari) ---------- */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:m-page-out .22s ease both}
+::view-transition-new(root){animation:m-page-in .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes m-page-out{to{opacity:0}}
+@keyframes m-page-in{from{opacity:0;transform:translateY(14px)}}
+
+/* ---------- Shared keyframes ---------- */
+@keyframes m-up{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes m-left{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}
+@keyframes m-right{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}
+@keyframes m-zoom{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
+@keyframes m-pop{0%{opacity:0;transform:scale(.5)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:none}}
+@keyframes m-word{from{transform:translateY(110%) rotate(4deg)}to{transform:none}}
+@keyframes m-fade{to{opacity:1}}
+
+/* ---------- Reading progress bar + header that reacts to scrolling ---------- */
+.m-progress{position:fixed;left:0;top:0;height:4px;width:100%;z-index:60;background:linear-gradient(90deg,var(--red),var(--bright));transform:scaleX(0);transform-origin:left;pointer-events:none}
+.site-header{transition:box-shadow .3s,background .3s}
+.site-header.is-scrolled{background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 8px 30px rgba(10,29,77,.09)}
+.brand-logo{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.brand:hover .brand-logo{transform:rotate(-8deg) scale(1.08)}
+
+/* ---------- Scroll reveals (js/motion.js adds data-m and then .m-in) ---------- */
+.m-js [data-m]:not(.m-in){opacity:0}
+.m-js [data-m].m-in{animation:m-up .85s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0) * 90ms)}
+.m-js [data-m="left"].m-in{animation-name:m-left}
+.m-js [data-m="right"].m-in{animation-name:m-right}
+.m-js [data-m="zoom"].m-in{animation-name:m-zoom}
+.m-js [data-m="pop"].m-in{animation-name:m-pop;animation-duration:.6s;animation-timing-function:ease-out}
+
+/* ---------- Hero text entrance (home + sub-page heroes) ---------- */
+.m-js .hero-content>*,.m-js main>.page-hero:first-child:not(.hero-slideshow) .container>*{opacity:0}
+.m-js.m-ready .hero-content>*,.m-js.m-ready main>.page-hero:first-child:not(.hero-slideshow) .container>*{opacity:1;animation:m-up .9s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0) * 140ms + 100ms)}
+.m-js.m-ready .hero-content>.m-split,.m-js.m-ready main>.page-hero:first-child .container>.m-split{animation:none}
+.m-split .m-w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.08em .04em .16em;margin:-.08em -.04em -.16em}
+.m-split .m-w>span{display:inline-block}
+.m-js.m-ready .m-split .m-w>span{animation:m-word .95s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--w,0) * 90ms + 240ms)}
+.m-js.m-ready .m-split.m-static .m-w>span{animation:none}
+
+/* home hero photo: slow drift, plus a parallax shift set from js */
+.m-js .hero-art{animation:m-kenburns 26s ease-in-out infinite alternate;will-change:transform}
+@keyframes m-kenburns{from{transform:scale(1.1)}to{transform:scale(1.22) translate(-1.5%,-1%)}}
+
+.hero-video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.hero-video.is-on{opacity:1}
+
+/* sub-page hero: drifting circle and a slowly turning dashed ring */
+.m-js .page-hero:not(.hero-slideshow):after{animation:m-drift 12s ease-in-out infinite alternate}
+@keyframes m-drift{to{translate:-70px -50px;scale:1.18}}
+.m-ring{position:absolute;right:7%;top:50%;width:230px;height:230px;margin-top:-115px;border-radius:50%;border:2px dashed #12327d2e;pointer-events:none;opacity:0}
+.m-ring:before{content:"";position:absolute;left:50%;top:-8px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--red)}
+.m-ring:after{content:"";position:absolute;inset:34px;border-radius:50%;border:1px solid #e6394630}
+.m-js .m-ring{animation:m-fade 1.2s .5s forwards,m-spin 40s linear infinite}
+@keyframes m-spin{to{rotate:360deg}}
+@media(max-width:900px){.m-ring{display:none}}
+
+/* ---------- Buttons: light sweep + gentle magnet (js sets translate) ---------- */
+.btn,.main-nav .nav-apply{position:relative;overflow:hidden}
+.m-js .btn{transition:transform .2s,background .2s,box-shadow .2s,translate .4s cubic-bezier(.2,.7,.2,1)}
+.m-js .main-nav .nav-apply{transition:background .2s,translate .4s cubic-bezier(.2,.7,.2,1)}
+.m-js .btn:after,.m-js .main-nav .nav-apply:before{content:"";position:absolute;top:0;bottom:0;left:-80%;width:55%;background:linear-gradient(100deg,transparent,#ffffff59,transparent);transform:skewX(-20deg);pointer-events:none}
+.m-js .btn:hover:after,.m-js .main-nav .nav-apply:hover:before{left:130%;transition:left .75s ease}
+
+/* ---------- Cards that tilt towards the pointer, with a soft spotlight ---------- */
+@media(hover:hover) and (pointer:fine){
+ .m-js :is(.stat-card,.program-card,.steps-grid article){position:relative;transition:transform .25s ease-out,box-shadow .3s,border-color .3s}
+ .m-js :is(.building,.stat-card,.program-card,.steps-grid article,.news-card):hover{transform:perspective(800px) translateY(-7px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:0 20px 42px rgba(10,29,77,.14);border-color:#cbd5ed}
+ .m-js :is(.building,.stat-card,.program-card,.steps-grid article,.news-card):after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(28,75,176,.13),transparent 70%)}
+ .m-js :is(.building,.stat-card,.program-card,.steps-grid article,.news-card):hover:after{opacity:1}
+ .m-js .news-card{position:relative;transition:transform .25s ease-out,box-shadow .3s,border-color .3s}
+}
+.program-card>span,.contact-detail>span{transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
+.program-card>span{display:inline-block}
+.program-card:hover>span{transform:scale(1.3) rotate(-9deg)}
+.contact-detail:hover>span{transform:scale(1.15) rotate(8deg)}
+.steps-grid article>span{transition:transform .5s cubic-bezier(.3,1.6,.5,1),background .3s,color .3s}
+.steps-grid article:hover>span{transform:rotate(360deg);background:var(--red);color:#fff}
+
+/* ---------- Home: campus map ---------- */
+.map-trail{fill:none;stroke:var(--red);stroke-width:4;stroke-linecap:round;stroke-dasharray:1 18;opacity:.5}
+.m-js .campus-map .map-road{stroke-dasharray:1;stroke-dashoffset:1}
+.m-js .campus-map.visible .map-road{animation:m-draw 2.2s .2s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes m-draw{to{stroke-dashoffset:0}}
+.m-js .campus-map .map-trail{opacity:0}
+.m-js .campus-map.visible .map-trail{animation:m-trail-in 1s 2s forwards,m-march 1.5s linear infinite}
+@keyframes m-trail-in{to{opacity:.5}}
+@keyframes m-march{to{stroke-dashoffset:-19}}
+.m-js .map-art g circle{transform-box:fill-box;transform-origin:center;animation:m-breathe 5s ease-in-out infinite alternate}
+.m-js .map-art g circle:nth-child(2n){animation-duration:6.5s;animation-delay:-2s}
+.m-js .map-art g circle:nth-child(3n){animation-duration:7.5s;animation-delay:-4s}
+@keyframes m-breathe{to{transform:scale(1.08)}}
+.m-js .campus-map .building{opacity:0}
+.m-js .campus-map.visible .building{opacity:1;animation:m-drop .8s cubic-bezier(.3,1.4,.5,1) calc(.3s + var(--i,0) * .13s) backwards}
+@keyframes m-drop{from{opacity:0;transform:translateY(-46px) scale(.85)}to{opacity:1;transform:none}}
+@media(min-width:721px){
+ .m-js .campus-map.visible .building{animation:m-drop .8s cubic-bezier(.3,1.4,.5,1) calc(.3s + var(--i,0) * .13s) backwards,m-bob 4.5s ease-in-out calc(1.5s + var(--i,0) * .5s) infinite alternate}
+}
+@keyframes m-bob{to{translate:0 -7px}}
+.building-about{--i:0}.building-academics{--i:1}.building-admissions{--i:2}.building-news{--i:3}.building-contact{--i:4}
+.building-img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.building:hover .building-img{transform:scale(1.07)}
+
+/* ---------- Home: facilities tabs ---------- */
+.m-js .fac-panel.active .fac-video{animation:m-left .7s cubic-bezier(.2,.7,.2,1) backwards}
+.m-js .fac-panel.active .fac-text{animation:m-right .7s .08s cubic-bezier(.2,.7,.2,1) backwards}
+.fac-video video{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.fac-video:hover video{transform:scale(1.04)}
+
+/* ---------- Home: counting numbers and call-to-action band ---------- */
+.stat-card strong{font-variant-numeric:tabular-nums}
+.m-js .cta-band{background-size:200% 200%;animation:m-gradient 14s ease-in-out infinite alternate}
+@keyframes m-gradient{to{background-position:100% 100%}}
+.cta-band:after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:#4d8dff40;filter:blur(30px);bottom:-200px;left:4%}
+.m-js .cta-band:before{animation:m-orb 11s ease-in-out infinite alternate}
+.m-js .cta-band:after{animation:m-orb 15s -6s ease-in-out infinite alternate-reverse}
+@keyframes m-orb{to{translate:-90px 70px;scale:1.25}}
+
+/* ---------- News: cards and rows arrive one after another ---------- */
+.m-js .news-list>.news-row{animation:m-up .7s cubic-bezier(.2,.7,.2,1) backwards}
+.m-js .news-list>.news-row:nth-child(2){animation-delay:.08s}
+.m-js .news-list>.news-row:nth-child(3){animation-delay:.16s}
+.m-js .news-list>.news-row:nth-child(4){animation-delay:.24s}
+.m-js .news-list>.news-row:nth-child(5){animation-delay:.32s}
+.m-js .news-list>.news-row:nth-child(n+6){animation-delay:.4s}
+.news-thumb,.news-row-thumb{background-size:200% 200%;transition:background-position .8s ease}
+.news-card:hover .news-thumb,.news-row:hover .news-row-thumb{background-position:100% 100%}
+.m-js .article-panel.open #article-content>*{animation:m-up .6s .15s cubic-bezier(.2,.7,.2,1) backwards}
+
+/* ---------- Forms, chips, small details ---------- */
+.m-js .form-status:not(:empty){animation:m-pop .5s ease-out}
+.form-card input,.form-card select,.form-card textarea{transition:border-color .2s,box-shadow .2s,transform .2s}
+.m-js .form-card :is(input,select,textarea):focus{transform:translateY(-2px)}
+.language-chips span,.filter-chip{transition:transform .3s cubic-bezier(.3,1.6,.5,1),background .2s,color .2s,border-color .2s}
+.language-chips span:hover{transform:translateY(-4px) scale(1.06);background:var(--blue);color:#fff}
+.filter-chip:hover{transform:translateY(-2px)}
+.m-js .map-placeholder>span{display:inline-block;animation:m-pin 1.8s ease-in-out infinite}
+@keyframes m-pin{0%,100%{transform:none}35%{transform:translateY(-11px)}55%{transform:none}70%{transform:translateY(-4px)}}
+.footer-col a{transition:color .2s,transform .25s}
+.footer-col a:hover{transform:translateX(5px)}
+
+/* ---------- Respect "reduce motion" (belt and braces: m-js is not set in that case) ---------- */
+@media(prefers-reduced-motion:reduce){
+ ::view-transition-old(root),::view-transition-new(root){animation:none}
+ .m-ring{opacity:1}
+}

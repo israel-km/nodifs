@@ -1,0 +1,13 @@
+Videos used by the website (all cut from the school film NODIFS_English.mp4, silent, looping):
+
+  home-logo.mp4      home page, big background at the top: the 3D logo animation from the start of
+                     the film, played forwards then backwards so it loops without a jump
+  home-hero.mp4      aerial views of the school (not used at the moment, kept as a spare)
+  about-1.mp4 ... about-5.mp4   About page, changing background
+                     1 computer lab · 2 building and flags · 3 sports · 4 science lab · 5 aerial views
+  library.mp4, computer-lab.mp4, science-lab.mp4   home page, facilities tabs
+
+To replace one, save a new file with the same name (MP4, H.264, 1280x720, a few MB).
+
+NODIFS_English.mp4 is the full original film (522 MB). The website does NOT use it directly.
+Do not upload it with the site: keep it on your computer, or post it on YouTube and link to it.
