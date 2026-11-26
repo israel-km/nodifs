@@ -191,7 +191,7 @@
     const showError = text => { error.hidden = false; error.textContent = text; };
 
     /* ----- enquiry inside the chat: name → email → school level → message → confirm → emailed to the school ----- */
-    const LEVELS = ["Maternelle", "Primaire", "Collège", "Lycée"];
+    const LEVELS = ["Maternelle", "Primaire", "Secondaire"];
     let flow = null;
     const chips = list => {
       quickEl.innerHTML = list.map(([value, label]) => `<button type="button" data-flow="${value}">${label}</button>`).join("");
