@@ -431,3 +431,5 @@ html.x-loading body:before{content:"";position:fixed;inset:0;z-index:190;backgro
 .quick-replies button:hover{background:#12327d;border-color:#12327d;color:#fff}
 .chat-messages{scroll-behavior:smooth;overscroll-behavior:contain}
 @media(max-width:720px){.chat-panel{height:min(88dvh,720px)}.chat-message{max-width:92%;font-size:.88rem}.chat-input-row textarea{font-size:16px}}
+/* the open chat sits above the fixed logo / menu bar so its close button is never covered */
+.chat-panel{z-index:75}
