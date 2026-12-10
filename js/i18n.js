@@ -4,8 +4,8 @@
    - Remembers the visitor's choice and announces changes with the "nodifs:language" event,
      so dynamic parts (news, team, chat…) can re-render themselves. */
 (() => {
-  const supported = ["en", "fr", "sw", "ln", "lg"];
-  const names = { en: ["English", "English"], fr: ["Français", "French"], sw: ["Kiswahili", "Swahili"], ln: ["Lingála", "Lingala"], lg: ["Luganda", "Luganda"] };
+  const supported = ["en", "fr", "zh"];
+  const names = { en: ["English", "English"], fr: ["Français", "French"], zh: ["中文", "Chinese"] };
   const store = {
     get() { try { return localStorage.getItem("nodifs_lang"); } catch (_) { return null; } },
     set(v) { try { localStorage.setItem("nodifs_lang", v); } catch (_) { /* private mode */ } }

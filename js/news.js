@@ -15,17 +15,10 @@
 
   const categoryLabel = c => (c === "Academics" ? T("nav.academics", c) : T("cat." + c, c));
 
-  /* Lingala and Luganda month names are built in, because many browsers have no date data for them */
-  const MONTHS = {
-    ln: ["yanwáli", "febwáli", "mársi", "apríli", "mai", "yuni", "yuli", "agosto", "sɛtɛ́mbɛ", "ɔkɔtɔ́bɛ", "novɛ́mbɛ", "desɛ́mbɛ"],
-    lg: ["Janwali", "Febwali", "Marisi", "Apuli", "Maayi", "Juuni", "Julaayi", "Agusito", "Sebutemba", "Okitobba", "Novemba", "Desemba"]
-  };
-
   function dateLabel(a) {
     try {
       const code = lang();
       const d = new Date(a.date + "T00:00:00");
-      if (MONTHS[code]) return `${d.getDate()} ${MONTHS[code][d.getMonth()]} ${d.getFullYear()}`;
       const locale = Intl.DateTimeFormat.supportedLocalesOf([code]).length ? code : "en";
       return new Intl.DateTimeFormat(locale, { year: "numeric", month: "short", day: "numeric" }).format(d);
     } catch (_) { return a.dateLabel; }

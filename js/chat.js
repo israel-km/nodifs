@@ -1,5 +1,5 @@
 /* NODIFS GPT – on-page assistant.
-   Works in all five site languages: the interface, the answers and the keyword matching.
+   Works in all three site languages (English, French, Chinese): the interface, the answers and the keyword matching.
    Answers are put together from the site's own translated text (lang/*.json) and the news list
    (data/news.json), so they always say what the pages say. Each answer comes with buttons that
    open the right page, and with suggestions for what to ask next.
@@ -8,7 +8,7 @@
   const CONFIG = { apiEndpoint: null };
   const SCHOOL = { email: "novadhech@gmail.com", phone: "+256 757 925173", whatsapp: "256757925173" };
   const AVATAR = "images/logo/nodifs-crest.svg";
-  const VOICE = { en: "en-US", fr: "fr-FR", sw: "sw-KE", ln: "fr-FR", lg: "en-UG" };   /* browsers have no Lingala/Luganda voices */
+  const VOICE = { en: "en-US", fr: "fr-FR", zh: "zh-CN" };
 
   /* suggestion buttons: [topic, translation key of the label, English label] */
   const QUICK = [
@@ -19,29 +19,29 @@
     ["values", "about.valuesTitle", "Our values"]
   ];
 
-  /* topics, with keywords in English, French, Kiswahili, Lingala and Luganda (accents are ignored when matching) */
+  /* topics, with keywords in English, French and Chinese (accents are ignored when matching) */
   const TOPICS = [
-    { id: "apply", keys: ["apply", "admission", "enquir", "inquir", "demande", "enrol", "enroll", "register", "application", "document", "requirement", "postul", "inscri", "candidat", "dossier", "omba", "ombi", "uandikishaji", "jiunge", "nyaraka", "kosenga", "bosengi", "kokota", "saba", "okwewandiisa", "okwewandiika"] },
-    { id: "programs", keys: ["program", "grade", "level", "class", "maternelle", "primaire", "college", "lycee", "primary", "secondary", "nursery", "curriculum", "academics", "niveau", "classe", "cours", "enseignement", "masomo", "darasa", "mtaala", "programu", "mateya", "kelasi", "ebyenjigiriza", "ebisomesebwa"] },
-    { id: "fees", keys: ["fee", "tuition", "price", "cost", "payment", "how much", "frais", "scolarite", "tarif", "prix", "cout", "combien", "paiement", "ada", "bei", "gharama", "malipo", "mbongo", "talo", "kofuta", "ssente", "omuwendo", "okusasula"] },
-    { id: "location", keys: ["where", "location", "address", "located", "direction", "kampala", "map", "ou est", "ou se trouve", "adresse", "emplacement", "situe", "carte", "localisation", "wapi", "anwani", "mahali", "ramani", "esika", "adrese", "karte", "musangibwa", "ekifo", "endagiriro", "maapu"] },
-    { id: "languages", keys: ["language", "french", "english", "bilingual", "lingala", "swahili", "luganda", "langue", "francais", "anglais", "bilingue", "lugha", "kifaransa", "kiingereza", "kiswahili", "monoko", "minoko", "lifalanse", "olulimi", "ennimi", "oluganda", "oluffaransa", "olungereza"] },
-    { id: "contact", keys: ["contact", "email", "e-mail", "mail", "phone", "number", "whatsapp", "call", "reach", "courriel", "telephone", "numero", "appeler", "joindre", "mawasiliano", "simu", "namba", "barua pepe", "boyokani", "telefone", "imeli", "tukwasagane", "essimu", "okukwatagana"] },
-    { id: "news", keys: ["news", "event", "announcement", "calendar", "latest", "actualite", "evenement", "annonce", "nouvelles", "habari", "matukio", "tangazo", "sango", "milulu", "molulu", "amawulire", "emikolo", "ekirango"] },
-    { id: "facilities", keys: ["facilit", "library", "computer", "science", "laborator", "equipment", "campus", "building", "bibliotheque", "ordinateur", "informatique", "laboratoire", "installation", "batiment", "maktaba", "kompyuta", "maabara", "majengo", "biblioteke", "ordinatere", "etterekero", "kompyuta"] },
-    { id: "values", keys: ["value", "respect", "excellence", "curiosity", "believe", "valeur", "curiosite", "maadili", "heshima", "motema", "empisa"] },
-    { id: "about", keys: ["about", "mission", "story", "history", "who are you", "what is nodifs", "vision", "a propos", "histoire", "qui etes", "c'est quoi", "kuhusu", "historia", "dhamira", "lisolo", "ebikwata ku"] },
-    { id: "hours", keys: ["hour", "opening", "open", "close", "when", "horaire", "heure", "ouvert", "ferme", "quand", "saa", "lini", "ngonga", "ssaawa", "ddi"] },
-    { id: "hello", keys: ["hello", "hi", "hey", "bonjour", "bonsoir", "salut", "mbote", "good morning", "good afternoon", "good evening", "hujambo", "jambo", "habari yako", "salamu", "mambo", "wangi", "gyebale", "oli otya", "osiibye", "wasuze", "agandi"] }
+    { id: "apply", keys: ["apply", "admission", "enquir", "inquir", "demande", "enrol", "enroll", "register", "application", "document", "requirement", "postul", "inscri", "candidat", "dossier", "申请", "招生", "入学", "报名", "材料"] },
+    { id: "programs", keys: ["program", "grade", "level", "class", "maternelle", "primaire", "college", "lycee", "primary", "secondary", "nursery", "curriculum", "academics", "niveau", "classe", "cours", "enseignement", "课程", "年级", "学段", "小学", "中学", "幼儿园"] },
+    { id: "fees", keys: ["fee", "tuition", "price", "cost", "payment", "how much", "frais", "scolarite", "tarif", "prix", "cout", "combien", "paiement", "学费", "费用", "收费", "多少钱", "缴费"] },
+    { id: "location", keys: ["where", "location", "address", "located", "direction", "kampala", "map", "ou est", "ou se trouve", "adresse", "emplacement", "situe", "carte", "localisation", "地址", "位置", "在哪里", "在哪", "地图", "坎帕拉"] },
+    { id: "languages", keys: ["language", "french", "english", "chinese", "bilingual", "langue", "francais", "anglais", "chinois", "bilingue", "语言", "法语", "英语", "中文", "双语"] },
+    { id: "contact", keys: ["contact", "email", "e-mail", "mail", "phone", "number", "whatsapp", "call", "reach", "courriel", "telephone", "numero", "appeler", "joindre", "联系", "电话", "邮箱", "邮件", "微信"] },
+    { id: "news", keys: ["news", "event", "announcement", "calendar", "latest", "actualite", "evenement", "annonce", "nouvelles", "新闻", "活动", "公告", "动态"] },
+    { id: "facilities", keys: ["facilit", "library", "computer", "science", "laborator", "equipment", "campus", "building", "bibliotheque", "ordinateur", "informatique", "laboratoire", "installation", "batiment", "设施", "图书馆", "计算机", "实验室", "校园"] },
+    { id: "values", keys: ["value", "respect", "excellence", "curiosity", "believe", "valeur", "curiosite", "价值观", "尊重", "卓越", "好奇心"] },
+    { id: "about", keys: ["about", "mission", "story", "history", "who are you", "what is nodifs", "vision", "a propos", "histoire", "qui etes", "c'est quoi", "关于", "使命", "故事", "简介"] },
+    { id: "hours", keys: ["hour", "opening", "open", "close", "when", "horaire", "heure", "ouvert", "ferme", "quand", "时间", "办公时间", "几点"] },
+    { id: "hello", keys: ["hello", "hi", "hey", "bonjour", "bonsoir", "salut", "good morning", "good afternoon", "good evening", "你好", "您好", "早上好", "下午好", "晚上好"] }
   ];
-  const DOMAIN = /nodifs|school|ecole|shule|eskoli|essomero|student|eleve|mwanafunzi|eyekoli|muyizi|kelasi|child|enfant|mtoto|mwana|parent|teacher|enseignant|mwalimu/;
+  const DOMAIN = /nodifs|school|ecole|student|eleve|child|enfant|parent|teacher|enseignant|学校|学生|孩子|家长|老师|课程|报名/;
 
   let history = [], voiceOn = false, recognition = null, listening = false, news = null;
   const asked = new Set();
   const lang = () => document.documentElement.lang || "en";
   const T = (key, fallback) => (window.NODIFSi18n ? window.NODIFSi18n.t(key, fallback) : fallback) || fallback || "";
   const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-  const hasKey = (q, k) => k.length <= 3 ? new RegExp(`(^|[^\\p{L}])${k}($|[^\\p{L}])`, "u").test(q) : q.includes(k);
+  const hasKey = (q, k) => (k.length <= 3 && !/[\u4e00-\u9fff]/.test(k)) ? new RegExp(`(^|[^\\p{L}])${k}($|[^\\p{L}])`, "u").test(q) : q.includes(k);
   const range = n => Array.from({ length: n }, (_, k) => k + 1);
 
   /* the topic with the most matching keywords wins; a greeting only counts when nothing else matches */
