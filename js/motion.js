@@ -80,11 +80,15 @@
   if (intro) {
     [...intro.children].forEach((child, k) => child.style.setProperty("--i", k));
     const hero = intro.closest(".page-hero");
-    if (hero) {
+    if (hero && !hero.classList.contains("page-hero-video")) {
       const ring = document.createElement("span");
       ring.className = "m-ring";
       ring.setAttribute("aria-hidden", "true");
       hero.prepend(ring);
+    }
+    const bgVideo = hero?.querySelector(".page-hero-bg");
+    if (bgVideo) {
+      new IntersectionObserver(([entry]) => { entry.isIntersecting ? bgVideo.play().catch(() => {}) : bgVideo.pause(); }).observe(bgVideo);
     }
   }
   let started = false;
