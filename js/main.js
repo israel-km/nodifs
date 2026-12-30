@@ -19,12 +19,15 @@
   if (current < 0) current = 0;
   const pad = n => String(n + 1).padStart(2, "0");
 
+  const social = window.NODIFSsocial;
+
   /* ---------- Fixed bar + full-screen menu ---------- */
   const header = document.querySelector("#site-header");
   if (header) header.innerHTML =
     `<div class="x-bar">` +
       `<a class="x-logo" href="index.html" aria-label="NODIFS home" data-i18n-aria="brand.home"><img src="images/logo/nodifs-crest.svg" alt=""></a>` +
       `<div class="x-tools">` +
+        (social ? social.headerBar() : "") +
         `<div class="language"><button id="language-toggle" class="language-toggle" aria-expanded="false" aria-haspopup="true">◎ <span id="language-current">English</span></button><div id="language-menu" class="language-menu" role="menu"></div></div>` +
         `<button type="button" class="x-pill" id="nav-toggle" aria-expanded="false" aria-controls="x-menu" aria-label="Open navigation" data-i18n-aria="nav.open"><span>NODIFS</span><i aria-hidden="true"><b></b><b></b></i></button>` +
       `</div>` +
@@ -38,6 +41,7 @@
               (children ? `<div class="x-nav-kids">${children.map(([u, kk, fb]) => `<a href="${u}" data-i18n="${kk}">${fb}</a>`).join("")}</div>` : "") + `</div>`;
           }).join("") +
         `</nav>` +
+        (social ? social.menuRow() : "") +
         `<div class="x-menu-small"><strong>Nova Dhech International</strong><span data-i18n="top.tagline">A bilingual education for a connected world</span><a href="mailto:novadhech@gmail.com">✉ novadhech@gmail.com</a><span data-i18n="footer.location">Kizungu Road, Kampala, Uganda · near Latitude 0°</span></div>` +
       `</div>` +
       `<div class="x-menu-side"><p class="x-label" data-i18n="footer.explore">Explore</p>` +
@@ -77,6 +81,7 @@
       `<div class="footer-col"><h3 data-i18n="footer.contact">Contact us</h3><a href="mailto:novadhech@gmail.com">✉ novadhech@gmail.com</a><p data-i18n="footer.location">Kizungu Road, Kampala, Uganda · near Latitude 0°</p><a href="contact.html" data-i18n="nav.contact">Contact</a></div>` +
       `<div class="footer-col"><h3 data-i18n="footer.social">Stay connected</h3><p data-i18n="footer.updates">Updates from our school community.</p><a href="news.html" data-i18n="footer.newsLink">News & events →</a></div>` +
     `</div>` +
+    (social ? `<div class="container">${social.footerSection()}</div>` : "") +
     `<div class="footer-bottom"><div class="container"><span>© <span id="year"></span> NODIFS. <span data-i18n="footer.rights">All rights reserved.</span></span><span data-i18n="footer.motto">Learn · Connect · Grow</span></div></div>` +
     `<div class="x-wordmark" aria-hidden="true">NODIFS</div></footer>`;
   document.querySelector("#year")?.replaceChildren(document.createTextNode(String(new Date().getFullYear())));

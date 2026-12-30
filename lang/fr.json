@@ -246,5 +246,10 @@
   "chat.confirm": "Dois-je envoyer ceci à l’école ?",
   "chat.yes": "Oui, envoyer",
   "chat.no": "Annuler",
-  "chat.cancelled": "Pas de problème, rien n’a été envoyé."
+  "chat.cancelled": "Pas de problème, rien n’a été envoyé.",
+  "social.eyebrow": "Chaînes officielles",
+  "social.connectTitle": "Connectez-vous avec nous",
+  "social.connectSubtitle": "Suivez la vie du campus, les annonces scolaires et les événements sur nos réseaux officiels.",
+  "social.whatsappChannelCta": "Suivre notre chaîne WhatsApp",
+  "social.whatsappChannelSub": "Actualités et annonces de l’école en direct"
 }

@@ -246,5 +246,10 @@
   "chat.confirm": "确定要将此信息发送给学校吗？",
   "chat.yes": "是的，发送",
   "chat.no": "取消",
-  "chat.cancelled": "好的，未发送任何信息。"
+  "chat.cancelled": "好的，未发送任何信息。",
+  "social.eyebrow": "官方渠道",
+  "social.connectTitle": "关注我们",
+  "social.connectSubtitle": "通过学校官方社交媒体渠道，及时了解校园日常、重要公告与精彩活动。",
+  "social.whatsappChannelCta": "关注我们的 WhatsApp 频道",
+  "social.whatsappChannelSub": "即时获取学校动态与官方公告"
 }
