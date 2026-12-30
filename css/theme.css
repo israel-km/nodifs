@@ -213,8 +213,8 @@ html.x-loading body:before{content:"";position:fixed;inset:0;z-index:190;backgro
    HOME 6 – GIANT HEADLINE + NUMBERS (light)
    ===================================================================== */
 .x-impact{padding:0 0 clamp(80px,13vh,130px);overflow:hidden}
-.x-giant{padding:46px 0 10px;white-space:nowrap;text-align:center}
-.x-giant span{display:inline-block;font:700 clamp(6rem,23vw,23rem)/.84 var(--display);letter-spacing:-.055em;color:var(--paper-ink);will-change:transform}
+.x-giant{padding:46px 16px 10px;white-space:nowrap;text-align:center}
+.x-giant span{display:inline-block;font:700 clamp(2.6rem,12vw,11rem)/.88 var(--display);letter-spacing:-.05em;color:var(--paper-ink);will-change:transform}
 .x-impact h2{margin:54px auto 60px;text-align:center;font-size:clamp(1.6rem,3vw,2.5rem);font-weight:600;letter-spacing:-.02em}
 .x-impact .stats-grid{grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #0b0d1440}
 .x-impact .stat-card{min-height:0;padding:30px 24px 10px;background:none;border:0;border-right:1px solid #0b0d1426;border-radius:0;box-shadow:none!important}
