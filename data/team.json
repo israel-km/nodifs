@@ -42,6 +42,20 @@
     }
   },
   {
+    "name": "Rhulinabo Hamuli",
+    "photo": "images/team/rhulinabo-hamuli.jpg",
+    "role": {
+      "en": "Primary School Director (Directeur de l’école primaire)",
+      "fr": "Directeur de l’école primaire",
+      "zh": "小学部主任 (Directeur de l’école primaire)"
+    },
+    "bio": {
+      "en": "Rhulinabo Hamuli serves as Primary School Director (Directeur de l’école primaire) at Nova Dhech International French School, leading primary education and supporting students and teachers.",
+      "fr": "Rhulinabo Hamuli exerce la fonction de Directeur de l’école primaire à Nova Dhech International French School, assurant l’encadrement du cycle primaire auprès des élèves et des enseignants.",
+      "zh": "Rhulinabo Hamuli 担任 Nova Dhech International French School 小学部主任（Directeur de l’école primaire），负责小学部教学统筹与师生支持工作。"
+    }
+  },
+  {
     "name": "Benedy Mugisho Muche",
     "photo": "images/team/benedy-mugisho.jpg",
     "role": {
