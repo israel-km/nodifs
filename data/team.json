@@ -56,6 +56,20 @@
     }
   },
   {
+    "name": "Eden Mantekila Ntinani",
+    "photo": "images/team/eden-mantekila.jpg",
+    "role": {
+      "en": "Administrative Secretary & French Teacher",
+      "fr": "Secrétaire Administratif & Enseignant de Français",
+      "zh": "行政秘书兼法语教师"
+    },
+    "bio": {
+      "en": "Serves as Administrative Secretary and French teacher at Nova Dhech International French School in Kampala, managing school records, official correspondence, family reception, and French instruction. He holds a degree in Communication Sciences from Université Révérend KIM, a State Diploma in Mathematics and Physics, and a Google IT Support Professional Certificate, alongside extensive experience in French and IT teaching, institutional communication, and digital skills training. Fluent in French, English, Lingala, and Swahili, he bridges school administration, communication, and classroom learning.",
+      "fr": "Secrétaire Administratif et enseignant de français à Nova Dhech International French School à Kampala, il assure la gestion administrative du secrétariat, l’accueil des familles, le suivi des dossiers scolaires et l’enseignement du français. Diplômé en Sciences de la Communication (Université Révérend KIM), titulaire d’un Diplôme d’État en Mathématiques et Physique et certifié Google IT Support, il combine une solide expérience en enseignement du français et de l’informatique, en communication institutionnelle et en gestion documentaire. Il parle français, anglais, lingala et swahili.",
+      "zh": "担任坎帕拉 Nova Dhech International French School 行政秘书兼法语教师，负责学校行政事务、档案管理、家长接待以及法语课程教学。他拥有 Université Révérend KIM 传播学学位、数学与物理国家文凭及 Google IT 支持专业认证，在法语与计算机教学、机构传播及数字技能培训方面经验丰富，熟练掌握法语、英语、林加拉语和斯瓦希里语。"
+    }
+  },
+  {
     "name": "Mika Kabagambe Byakutaga",
     "photo": "images/team/mika-kabagambe.jpg",
     "role": {
