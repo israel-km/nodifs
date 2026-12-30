@@ -28,6 +28,20 @@
     }
   },
   {
+    "name": "Asnath Nkunda Mubiayi",
+    "photo": "images/team/asnath-nkunda.jpg",
+    "role": {
+      "en": "School Director (Directrice)",
+      "fr": "Directrice",
+      "zh": "学校主任 (Directrice)"
+    },
+    "bio": {
+      "en": "Serves as School Director (Directrice) at Nova Dhech International French School in Kampala, overseeing school coordination, pedagogical supervision, and staff mentoring. She holds a State Diploma in General Pedagogy with specialized training in early childhood (Maternelle) teaching and school leadership, and brings over a decade of experience as an educator and school leader across French-curriculum schools in Kampala and the DRC. Multilingual in French, English, Lingala, Swahili, and Tshiluba, she is dedicated to inclusive, quality education and the holistic development of every child.",
+      "fr": "Directrice de Nova Dhech International French School à Kampala, elle assure la direction de l’établissement, la supervision pédagogique et administrative ainsi que l’encadrement du personnel éducatif. Titulaire d’un Diplôme d’État en Pédagogie Générale avec des spécialisations en enseignement maternel et en direction d’école maternelle, elle cumule plus de dix ans d’expérience comme éducatrice et directrice. Multilingue en français, anglais, lingala, swahili et tshiluba, elle s’engage pour une éducation de qualité et l’épanouissement intégral des élèves.",
+      "zh": "担任坎帕拉 Nova Dhech International French School 学校主任（Directrice），负责学校统筹管理、教学与行政督导以及教师团队指导。她持有普通教育学国家文凭并接受过幼儿教育及幼儿园管理专项培训，在坎帕拉及刚果（金）的法语学校拥有十余年教学与管理经验。她精通法语、英语、林加拉语、斯瓦希里语和卢巴语，致力于推动优质包容教育与每位学生的全面发展。"
+    }
+  },
+  {
     "name": "Benedy Mugisho Muche",
     "photo": "images/team/benedy-mugisho.jpg",
     "role": {
