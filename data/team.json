@@ -1,6 +1,7 @@
 [
   {
     "name": "James DHECH",
+    "group": "executive",
     "photo": "images/team/amina-mbuyi.jpg",
     "photoPosition": "center 48%",
     "role": {
@@ -16,6 +17,7 @@
   },
   {
     "name": "Guylain Nguzuma",
+    "group": "leadership",
     "photo": "images/team/guylain-nguzuma.jpg",
     "role": {
       "en": "Prefet",
@@ -30,6 +32,7 @@
   },
   {
     "name": "Asnath Nkunda Mubiayi",
+    "group": "leadership",
     "photo": "images/team/asnath-nkunda.jpg",
     "role": {
       "en": "School Director (Directrice)",
@@ -44,6 +47,7 @@
   },
   {
     "name": "Rhulinabo Hamuli",
+    "group": "leadership",
     "photo": "images/team/rhulinabo-hamuli.jpg",
     "role": {
       "en": "Primary School Director (Directeur de l’école primaire)",
@@ -58,6 +62,7 @@
   },
   {
     "name": "Benedy Mugisho Muche",
+    "group": "leadership",
     "photo": "images/team/benedy-mugisho.jpg",
     "role": {
       "en": "Director of Studies & French Teacher",
@@ -72,6 +77,7 @@
   },
   {
     "name": "Eden Mantekila Ntinani",
+    "group": "leadership",
     "photo": "images/team/eden-mantekila.jpg",
     "role": {
       "en": "Administrative Secretary & French Teacher",
@@ -86,6 +92,7 @@
   },
   {
     "name": "Mika Kabagambe Byakutaga",
+    "group": "faculty",
     "photo": "images/team/mika-kabagambe.jpg",
     "photoPosition": "center 18%",
     "role": {
@@ -101,6 +108,7 @@
   },
   {
     "name": "Jules Ngabona Bakanoba",
+    "group": "faculty",
     "photo": "",
     "role": {
       "en": "Geography, Geology & Ecology (SVT)",
@@ -115,6 +123,7 @@
   },
   {
     "name": "Jilly Luhembwe Okaye",
+    "group": "faculty",
     "photo": "images/team/jilly-luhembwe.jpg",
     "role": {
       "en": "Social Sciences, History & Sociology",
@@ -129,6 +138,7 @@
   },
   {
     "name": "Issa Ramazani Mayanga",
+    "group": "faculty",
     "photo": "images/team/issa-ramazani.jpg",
     "role": {
       "en": "French & Pedagogical Advisor",
@@ -143,6 +153,7 @@
   },
   {
     "name": "Edgard Molisho",
+    "group": "faculty",
     "photo": "images/team/edgard-molisho.jpg",
     "role": {
       "en": "Accounting, Commerce & Interpreter",
@@ -157,6 +168,7 @@
   },
   {
     "name": "Venance Onyumbe Kiyonge",
+    "group": "faculty",
     "photo": "images/team/venance-onyumbe.jpg",
     "role": {
       "en": "Economics & Administrative Officer",
@@ -171,6 +183,7 @@
   },
   {
     "name": "Jospin Metha Apingi",
+    "group": "faculty",
     "photo": "images/team/jospin-metha.jpg",
     "role": {
       "en": "Teacher & Driving Instructor",

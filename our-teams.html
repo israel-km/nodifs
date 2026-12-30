@@ -1,17 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><script>document.documentElement.classList.add("js")</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Meet the dedicated team behind NODIFS.">
 <title>Our Teams — NODIFS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261230c">
-<link rel="stylesheet" href="css/pages.css?v=20261230c">
-<link rel="stylesheet" href="css/chat.css?v=20261230c">
-<link rel="stylesheet" href="css/about-motion.css?v=20261230c">
-<script defer src="js/i18n.js?v=20261230c"></script><script defer src="js/enquiry.js?v=20261230c"></script><script defer src="js/social.js?v=20261230c"></script><script defer src="js/main.js?v=20261230c"></script><script defer src="js/news.js?v=20261230c"></script><script defer src="js/whatsapp.js?v=20261230c"></script><script defer src="js/chat.js?v=20261230c"></script><script defer src="js/about-motion.js?v=20261230c"></script><script defer src="js/team.js?v=20261230c"></script>
-<link rel="stylesheet" href="css/polish.css?v=20261230c"><link rel="stylesheet" href="css/motion.css?v=20261230c"><link rel="stylesheet" href="css/theme.css?v=20261230c"><script>(function(d){var r=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!r)d.classList.add("m-js");try{if(!r&&!sessionStorage.getItem("nodifs_seen"))d.classList.add("x-loading")}catch(e){}})(document.documentElement)</script><script defer src="js/motion.js?v=20261230c"></script><script defer src="js/theme.js?v=20261230c"></script></head>
+<link rel="stylesheet" href="css/style.css?v=20261230d">
+<link rel="stylesheet" href="css/pages.css?v=20261230d">
+<link rel="stylesheet" href="css/chat.css?v=20261230d">
+<link rel="stylesheet" href="css/about-motion.css?v=20261230d">
+<script defer src="js/i18n.js?v=20261230d"></script><script defer src="js/enquiry.js?v=20261230d"></script><script defer src="js/social.js?v=20261230d"></script><script defer src="js/main.js?v=20261230d"></script><script defer src="js/news.js?v=20261230d"></script><script defer src="js/whatsapp.js?v=20261230d"></script><script defer src="js/chat.js?v=20261230d"></script><script defer src="js/about-motion.js?v=20261230d"></script><script defer src="js/team.js?v=20261230d"></script>
+<link rel="stylesheet" href="css/polish.css?v=20261230d"><link rel="stylesheet" href="css/motion.css?v=20261230d"><link rel="stylesheet" href="css/theme.css?v=20261230d"><script>(function(d){var r=matchMedia("(prefers-reduced-motion: reduce)").matches;if(!r)d.classList.add("m-js");try{if(!r&&!sessionStorage.getItem("nodifs_seen"))d.classList.add("x-loading")}catch(e){}})(document.documentElement)</script><script defer src="js/motion.js?v=20261230d"></script><script defer src="js/theme.js?v=20261230d"></script></head>
 <body>
 <div id="site-topbar"></div>
 <div id="site-header"></div>
@@ -20,24 +20,30 @@
   <!-- Page Hero -->
   <section class="page-hero">
     <div class="container">
-      <p class="eyebrow">The people who help you grow</p>
-      <h1>Meet Our Team</h1>
-      <p>Dedicated leaders, educators, and professionals driving transformational education every day.</p>
+      <p class="eyebrow" data-i18n="about.teamEyebrow">The people who help you grow</p>
+      <h1 data-i18n="about.teamTitle">Meet our team</h1>
+      <p data-i18n="about.teamLead">Our educators and staff bring subject knowledge, care and a commitment to student progress.</p>
     </div>
   </section>
 
-  <!-- Main Team Grid -->
+  <!-- Main Team Layout (Sidebar + Hierarchical Sections) -->
   <section class="section">
-    <div class="container">
-      <div class="section-heading centered">
-        <h2>Our Faculty & Staff</h2>
-        <p>Get to know the people who make NODIFS a special place to learn and work.</p>
+    <div class="container team-layout">
+      <aside class="team-sidebar" aria-label="About NODIFS" data-i18n-aria="team.sidebarTitle">
+        <p class="team-sidebar-title" data-i18n="team.sidebarTitle">About NODIFS</p>
+        <nav class="team-sidebar-nav">
+          <a href="about.html" data-i18n="nav.about">About</a>
+          <a href="our-teams.html" class="active" aria-current="page" data-i18n="nav.ourTeams">Our Teams</a>
+          <a href="gallery.html" data-i18n="nav.gallery">Gallery</a>
+          <a href="contact.html" data-i18n="nav.contact">Contact</a>
+        </nav>
+      </aside>
+
+      <div class="team-main">
+        <!-- Automatically populated by js/team.js using data/team.json -->
+        <div class="team-grid" id="team-grid" aria-live="polite"></div>
+        <p class="small-note team-join-note"><span data-i18n="team.joinNote">Want to join our team?</span> <a href="contact.html" class="text-link" data-i18n="footer.contact">Contact us</a>.</p>
       </div>
-      
-      <!-- This grid is automatically populated by js/team.js using data/team.json -->
-      <div class="team-grid" id="team-grid" aria-live="polite"></div>
-      
-      <p class="small-note" style="text-align:center; margin-top: 30px;">Want to join our team? <a href="contact.html" class="text-link">Contact us</a>.</p>
     </div>
   </section>
 </main>

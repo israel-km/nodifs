@@ -251,5 +251,11 @@
   "social.connectTitle": "Connectez-vous avec nous",
   "social.connectSubtitle": "Suivez la vie du campus, les annonces scolaires et les événements sur nos réseaux officiels.",
   "social.whatsappChannelCta": "Suivre notre chaîne WhatsApp",
-  "social.whatsappChannelSub": "Actualités et annonces de l’école en direct"
+  "social.whatsappChannelSub": "Actualités et annonces de l’école en direct",
+  "team.group.executive": "Direction Générale",
+  "team.group.leadership": "Direction & Administration Scolaire",
+  "team.group.faculty": "Corps Enseignant & Éducateurs",
+  "team.closeModal": "Fermer le profil",
+  "team.sidebarTitle": "À propos de NODIFS",
+  "team.joinNote": "Vous souhaitez rejoindre notre équipe ?"
 }

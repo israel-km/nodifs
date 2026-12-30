@@ -1,28 +1,65 @@
-/* NODIFS – Team section: builds cards from data/team.json, follows the chosen language,
-   shows initials if a photo is missing, and adds "Read more" to long biographies. */
+/* NODIFS – Team section: builds ordered, grouped cards from data/team.json
+   matching the hierarchical Our Teams layout, with a centered profile modal
+   for "Read More" and full EN / FR / ZH language switching. */
 (() => {
   const grid = document.querySelector("#team-grid");
   if (!grid) return;
+
+  const GROUPS = [
+    { id: "executive", key: "team.group.executive", fallback: "Executive Leadership" },
+    { id: "leadership", key: "team.group.leadership", fallback: "School Leadership & Administration" },
+    { id: "faculty", key: "team.group.faculty", fallback: "Faculty & Teaching Staff" }
+  ];
+  const GROUP_IDS = new Set(GROUPS.map(g => g.id));
 
   const T = (key, fallback) => (window.NODIFSi18n && window.NODIFSi18n.t && window.NODIFSi18n.t(key)) || fallback;
   const lang = () => document.documentElement.lang || "en";
   const pick = (obj, code) => (obj && (obj[code] || obj.en)) || "";
   const initials = name => name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
-  const chevron = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  const arrowSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
-  let cards = [];
+  let entries = [];
+  let sectionHeads = [];
+  let activeEntry = null;
+  let lastTrigger = null;
 
-  function build(person, i) {
-    const card = document.createElement("article");
-    card.className = "team-card";
-    card.dataset.anim = "zoom";
-    card.style.setProperty("--d", i % 3);
+  /* ---------- Centered Profile Modal ---------- */
+  const backdrop = document.createElement("div");
+  backdrop.className = "staff-modal-backdrop";
+  backdrop.id = "staff-modal-backdrop";
+  backdrop.setAttribute("aria-hidden", "true");
+  backdrop.innerHTML =
+    `<div class="staff-modal" role="dialog" aria-modal="true" aria-labelledby="staff-modal-name">` +
+      `<button type="button" class="staff-modal-close" aria-label="Close profile">&times;</button>` +
+      `<div class="staff-modal-header">` +
+        `<div class="staff-modal-photo"></div>` +
+        `<div class="staff-modal-info">` +
+          `<span class="staff-modal-group"></span>` +
+          `<h3 id="staff-modal-name"></h3>` +
+          `<p class="staff-modal-role"></p>` +
+        `</div>` +
+      `</div>` +
+      `<div class="staff-modal-divider" aria-hidden="true"></div>` +
+      `<div class="staff-modal-body"><p class="staff-modal-bio"></p></div>` +
+    `</div>`;
+  document.body.appendChild(backdrop);
 
-    const photo = document.createElement("div");
-    photo.className = "team-photo";
+  const modalCloseBtn = backdrop.querySelector(".staff-modal-close");
+  const modalPhoto = backdrop.querySelector(".staff-modal-photo");
+  const modalGroup = backdrop.querySelector(".staff-modal-group");
+  const modalName = backdrop.querySelector("#staff-modal-name");
+  const modalRole = backdrop.querySelector(".staff-modal-role");
+  const modalBio = backdrop.querySelector(".staff-modal-bio");
+
+  function renderPhoto(container, person) {
+    container.replaceChildren();
+    container.classList.remove("no-photo");
     const showInitials = () => {
-      photo.classList.add("no-photo");
-      photo.innerHTML = `<span aria-hidden="true">${initials(person.name)}</span>`;
+      container.classList.add("no-photo");
+      const span = document.createElement("span");
+      span.setAttribute("aria-hidden", "true");
+      span.textContent = initials(person.name);
+      container.replaceChildren(span);
     };
     if (person.photo) {
       const img = new Image();
@@ -32,61 +69,164 @@
       if (person.photoPosition) img.style.objectPosition = person.photoPosition;
       img.addEventListener("error", showInitials);
       img.src = person.photo;
-      photo.appendChild(img);
-    } else showInitials();
+      container.appendChild(img);
+    } else {
+      showInitials();
+    }
+  }
+
+  function populateModal(entry) {
+    const code = lang();
+    const { person, groupDef } = entry;
+    renderPhoto(modalPhoto, person);
+    modalGroup.textContent = T(groupDef.key, groupDef.fallback);
+    modalName.textContent = person.name;
+    modalRole.textContent = pick(person.role, code);
+    modalBio.textContent = pick(person.bio, code);
+    modalCloseBtn.setAttribute("aria-label", T("team.closeModal", "Close profile"));
+  }
+
+  function openModal(entry, triggerEl) {
+    activeEntry = entry;
+    lastTrigger = triggerEl || document.activeElement;
+    populateModal(entry);
+    backdrop.classList.add("open");
+    backdrop.setAttribute("aria-hidden", "false");
+    document.body.classList.add("no-scroll");
+    modalCloseBtn.focus();
+  }
+
+  function closeModal() {
+    if (!backdrop.classList.contains("open")) return;
+    backdrop.classList.remove("open");
+    backdrop.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("no-scroll");
+    activeEntry = null;
+    if (lastTrigger && lastTrigger.isConnected && typeof lastTrigger.focus === "function") {
+      lastTrigger.focus();
+    }
+    lastTrigger = null;
+  }
+
+  modalCloseBtn.addEventListener("click", closeModal);
+  backdrop.addEventListener("click", e => {
+    if (e.target === backdrop) closeModal();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && backdrop.classList.contains("open")) closeModal();
+  });
+
+  /* ---------- Build Grouped Cards ---------- */
+  function buildCard(person, groupDef, indexInGroup) {
+    const card = document.createElement("article");
+    card.className = "team-card";
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-haspopup", "dialog");
+    card.dataset.anim = "zoom";
+    card.style.setProperty("--d", indexInGroup % 3);
+
+    const photo = document.createElement("div");
+    photo.className = "team-photo";
+    renderPhoto(photo, person);
 
     const body = document.createElement("div");
     body.className = "team-body";
-    const bioId = `bio-${i}`;
     body.innerHTML =
-      `<h3></h3><p class="team-role"></p>` +
-      `<div class="bio" id="${bioId}"><p></p></div>` +
-      `<button type="button" class="bio-toggle" aria-expanded="false" aria-controls="${bioId}" hidden><span></span>${chevron}</button>`;
-    body.querySelector("h3").textContent = person.name;
+      `<h4></h4><p class="team-role"></p>` +
+      `<div class="bio is-clamped"><p></p></div>` +
+      `<button type="button" class="bio-toggle"><span></span>${arrowSvg}</button>`;
+    body.querySelector("h4").textContent = person.name;
 
     card.append(photo, body);
-    const entry = { person, card, bio: body.querySelector(".bio"), btn: body.querySelector(".bio-toggle"), open: false };
-    entry.btn.addEventListener("click", () => toggle(entry));
+    const entry = {
+      person,
+      groupDef,
+      card,
+      roleEl: body.querySelector(".team-role"),
+      bioText: body.querySelector(".bio p"),
+      btn: body.querySelector(".bio-toggle")
+    };
+
+    entry.btn.addEventListener("click", e => {
+      e.stopPropagation();
+      openModal(entry, entry.btn);
+    });
+    card.addEventListener("click", () => openModal(entry, card));
+    card.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openModal(entry, card);
+      }
+    });
+
     return entry;
   }
 
-function measure(entry){
-  const {bio,btn}=entry;
-  entry.open=false;
-  bio.classList.remove("is-open","is-clamped");
-  btn.hidden=true;
-  btn.setAttribute("aria-expanded","false");
-  btn.firstElementChild.textContent=T("about.readMore","Read more");
-  if(bio.firstElementChild.scrollHeight>bio.clientHeight+4){
-    bio.classList.add("is-clamped");
-    btn.hidden=false;
-  }
-}
-function toggle(entry){
-  const {bio,btn}=entry;
-  entry.open=!entry.open;
-  bio.classList.toggle("is-clamped",!entry.open);
-  btn.setAttribute("aria-expanded",String(entry.open));
-  btn.firstElementChild.textContent=entry.open?T("about.readLess","Show less"):T("about.readMore","Read more");
-}
-
   function applyLanguage() {
     const code = lang();
-    cards.forEach(entry => {
-      entry.card.querySelector(".team-role").textContent = pick(entry.person.role, code);
-      entry.bio.firstElementChild.textContent = pick(entry.person.bio, code);
-      measure(entry);
+    const readMoreLabel = T("about.readMore", "Read More");
+    sectionHeads.forEach(({ def, titleEl }) => {
+      titleEl.textContent = T(def.key, def.fallback);
     });
+    entries.forEach(entry => {
+      const role = pick(entry.person.role, code);
+      entry.roleEl.textContent = role;
+      entry.bioText.textContent = pick(entry.person.bio, code);
+      entry.btn.firstElementChild.textContent = readMoreLabel;
+      entry.card.setAttribute("aria-label", `${entry.person.name} — ${role}`);
+    });
+    modalCloseBtn.setAttribute("aria-label", T("team.closeModal", "Close profile"));
+    if (activeEntry) populateModal(activeEntry);
   }
 
   fetch("data/team.json")
     .then(r => { if (!r.ok) throw new Error("team.json"); return r.json(); })
     .then(people => {
-      cards = people.map(build);
-      grid.replaceChildren(...cards.map(c => c.card));
+      grid.classList.add("has-sections");
+      const buckets = new Map(GROUPS.map(g => [g.id, []]));
+      people.forEach(person => {
+        const gid = GROUP_IDS.has(person.group) ? person.group : "faculty";
+        buckets.get(gid).push(person);
+      });
+
+      entries = [];
+      sectionHeads = [];
+      const fragments = [];
+
+      GROUPS.forEach(def => {
+        const members = buckets.get(def.id);
+        if (!members || !members.length) return;
+
+        const section = document.createElement("section");
+        section.className = "team-section";
+        section.dataset.group = def.id;
+
+        const header = document.createElement("header");
+        header.className = "team-section-header";
+        const titleEl = document.createElement("h3");
+        titleEl.className = "team-section-title";
+        const accent = document.createElement("div");
+        accent.className = "title-accent";
+        accent.setAttribute("aria-hidden", "true");
+        header.append(titleEl, accent);
+        sectionHeads.push({ def, titleEl });
+
+        const cardsGrid = document.createElement("div");
+        cardsGrid.className = "team-cards-grid";
+        members.forEach((person, idx) => {
+          const entry = buildCard(person, def, idx);
+          entries.push(entry);
+          cardsGrid.appendChild(entry.card);
+        });
+
+        section.append(header, cardsGrid);
+        fragments.push(section);
+      });
+
+      grid.replaceChildren(...fragments);
       applyLanguage();
-      if (window.NODIFSMotion) cards.forEach(c => window.NODIFSMotion.reveal(c.card));
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => cards.forEach(measure));
+      if (window.NODIFSMotion) entries.forEach(e => window.NODIFSMotion.reveal(e.card));
     })
     .catch(() => {
       const msg = document.createElement("p");
@@ -96,12 +236,4 @@ function toggle(entry){
     });
 
   window.addEventListener("nodifs:language", applyLanguage);
-
-  let resizeTimer, lastWidth = window.innerWidth;
-  window.addEventListener("resize", () => {
-    if (window.innerWidth === lastWidth) return;      /* ignore mobile address-bar height changes */
-    lastWidth = window.innerWidth;
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => cards.forEach(measure), 200);
-  });
 })();

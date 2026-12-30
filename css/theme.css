@@ -289,10 +289,30 @@ html.x-loading body:before{content:"";position:fixed;inset:0;z-index:190;backgro
 .value-card,.program-card,.steps-grid article,.faculty-card,.team-card,.news-card,.news-row,.form-card,.contact-detail,.stat-card,.empty-news{background:var(--surface);border-color:var(--hair);box-shadow:none;color:var(--ink)}
 .news-row{border-left-color:var(--sky)}
 .stat-card{border-left-color:var(--sky)}
-.team-body h3{color:var(--text)}
+.team-body h3,.team-body h4{color:var(--text)}
 .bio{color:var(--muted)}
 .team-role,.bio-toggle{color:var(--sky)}
+.bio-toggle:hover,.team-card:hover .bio-toggle{color:#b7d4ff}
 .team-photo,.team-photo.no-photo{background:var(--surface2)}
+.team-card:hover{border-color:#ffffff59}
+.team-sidebar{background:var(--surface);border-color:var(--hair)}
+.team-sidebar-title{color:var(--dim)}
+.team-sidebar-nav a{color:var(--ink)}
+.team-sidebar-nav a:hover{background:var(--surface2);color:var(--text)}
+.team-sidebar-nav a.active{background:#7fb2ff18;color:var(--sky)}
+.team-sidebar-nav a.active:before{background:var(--sky)}
+.team-section-title{color:var(--text)}
+.title-accent{background:linear-gradient(90deg,var(--sky),var(--accent))}
+.staff-modal{background:var(--surface);border:1px solid var(--hair);color:var(--ink);box-shadow:0 28px 80px rgba(0,0,0,.68)}
+.staff-modal-close{background:var(--surface2);border-color:var(--hair);color:var(--text)}
+.staff-modal-close:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.staff-modal-photo{background:var(--surface2);border-color:var(--hair)}
+.staff-modal-photo.no-photo span{color:var(--dim)}
+.staff-modal-group{color:var(--accent)}
+.staff-modal-info h3{color:var(--text)}
+.staff-modal-role{color:var(--sky)}
+.staff-modal-divider{background:var(--hair)}
+.staff-modal-bio{color:var(--ink)}
 .avatar,.contact-detail>span{background:var(--surface2);color:var(--sky)}
 .steps-grid article>span{background:#ff4a5724}
 .checklist p{color:var(--ink);border-bottom-color:var(--hair)}

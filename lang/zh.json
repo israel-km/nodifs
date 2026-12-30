@@ -251,5 +251,11 @@
   "social.connectTitle": "关注我们",
   "social.connectSubtitle": "通过学校官方社交媒体渠道，及时了解校园日常、重要公告与精彩活动。",
   "social.whatsappChannelCta": "关注我们的 WhatsApp 频道",
-  "social.whatsappChannelSub": "即时获取学校动态与官方公告"
+  "social.whatsappChannelSub": "即时获取学校动态与官方公告",
+  "team.group.executive": "核心领导层",
+  "team.group.leadership": "学校领导与行政团队",
+  "team.group.faculty": "教学与师资团队",
+  "team.closeModal": "关闭简介",
+  "team.sidebarTitle": "关于 NODIFS",
+  "team.joinNote": "想加入我们的团队吗？"
 }
