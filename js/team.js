@@ -29,6 +29,7 @@
       img.alt = person.name;
       img.loading = "lazy";
       img.decoding = "async";
+      if (person.photoPosition) img.style.objectPosition = person.photoPosition;
       img.addEventListener("error", showInitials);
       img.src = person.photo;
       photo.appendChild(img);

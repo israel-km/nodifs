@@ -2,6 +2,7 @@
   {
     "name": "James Nguzuma",
     "photo": "images/team/amina-mbuyi.jpg",
+    "photoPosition": "center 48%",
     "role": {
       "en": "Chief Executive Officer (CEO)",
       "fr": "Président-Directeur Général (PDG)",
@@ -86,6 +87,7 @@
   {
     "name": "Mika Kabagambe Byakutaga",
     "photo": "images/team/mika-kabagambe.jpg",
+    "photoPosition": "center 18%",
     "role": {
       "en": "Psycho-Pedagogy & Pedagogical Advisor",
       "fr": "Psychopédagogie & Conseiller Pédagogique",
