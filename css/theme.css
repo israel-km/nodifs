@@ -545,11 +545,11 @@ html.x-loading body:before{content:"";position:fixed;inset:0;z-index:190;backgro
 .page-hero-3d:after{display:none!important}
 .page-hero-3d .container{position:relative;z-index:2}
 .page-hero-3d .container>h1,.page-hero-3d .container>p{max-width:560px}
-.hero-book3d{position:absolute;z-index:1;right:max(-2vw,calc((100vw - 1280px)/2 - 36px));top:50%;width:min(52vw,660px);height:min(52vw,560px);transform:translateY(-48%);pointer-events:none;opacity:0;transition:opacity 1.1s ease}
-.hero-book3d.is-ready{opacity:1}
-.book3d-canvas{display:block;width:100%;height:100%}
+.hero-book3d,.hero-scene3d{position:absolute;z-index:1;right:max(-2vw,calc((100vw - 1280px)/2 - 36px));top:50%;width:min(52vw,660px);height:min(52vw,560px);transform:translateY(-48%);pointer-events:none;opacity:0;transition:opacity 1.1s ease}
+.hero-book3d.is-ready,.hero-scene3d.is-ready{opacity:1}
+.book3d-canvas,.hero3d-canvas{display:block;width:100%;height:100%}
 @media(max-width:960px){
  .page-hero-3d{flex-direction:column;align-items:stretch;min-height:auto;padding-bottom:36px}
  .page-hero-3d .container>h1,.page-hero-3d .container>p{max-width:none}
- .hero-book3d{position:relative;right:auto;top:auto;transform:none;order:2;width:min(94vw,480px);height:clamp(270px,66vw,390px);margin:8px auto -24px}
+ .hero-book3d,.hero-scene3d{position:relative;right:auto;top:auto;transform:none;order:2;width:min(94vw,480px);height:clamp(270px,66vw,390px);margin:8px auto -24px}
 }
