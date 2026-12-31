@@ -80,7 +80,7 @@
   if (intro) {
     [...intro.children].forEach((child, k) => child.style.setProperty("--i", k));
     const hero = intro.closest(".page-hero");
-    if (hero && !hero.classList.contains("page-hero-video")) {
+    if (hero && !hero.classList.contains("page-hero-video") && !hero.classList.contains("page-hero-3d")) {
       const ring = document.createElement("span");
       ring.className = "m-ring";
       ring.setAttribute("aria-hidden", "true");
