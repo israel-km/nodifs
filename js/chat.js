@@ -138,8 +138,8 @@
     panel.setAttribute("aria-label", "NODIFS GPT assistant");
     panel.innerHTML =
       `<header class="chat-head"><div class="chat-avatar"><img src="${AVATAR}" alt=""></div><div class="chat-head-copy"><strong>NODIFS GPT</strong><small data-i18n="chat.status">Online · Ask me anything</small></div>` +
-      `<button class="voice-btn" id="chat-voice" data-i18n-aria="chat.voice" data-i18n-title="chat.voice" aria-label="Toggle voice replies" title="Toggle voice replies">🔇</button>` +
-      `<button id="chat-close" data-i18n-aria="chat.close" aria-label="Close chat">×</button></header>` +
+      `<button type="button" class="voice-btn" id="chat-voice" data-i18n-aria="chat.voice" data-i18n-title="chat.voice" aria-label="Toggle voice replies" title="Toggle voice replies">🔇</button>` +
+      `<button type="button" id="chat-close" data-i18n-aria="chat.close" aria-label="Close chat">×</button></header>` +
       `<div class="chat-messages" id="chat-messages" aria-live="polite"></div>` +
       `<div class="quick-replies" id="quick-replies"></div>` +
       `<div class="chat-error" id="chat-error" hidden></div>` +
@@ -220,7 +220,7 @@
         chips([["yes", T("chat.yes", "Yes, send it")], ["no", T("chat.no", "Cancel")]]);
       }
       else if (flow.step === "confirm") {
-        const yes = chip === "yes" || /^(yes|y|ok|okay|send|oui|ndiyo|ee|iyo|yee)\b/.test(norm(text));
+        const yes = chip === "yes" || /^(yes|y|ok|okay|send|oui)\b/.test(norm(text)) || /^(是|是的|好|好的|发送|确认)$/.test(text.trim());
         const data = flow.data;
         flow = null;
         chips([]);

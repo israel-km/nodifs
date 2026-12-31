@@ -6,7 +6,7 @@
   /* Menu: [page, translation key, sub-links]. Sub-links are [url, translation key, English text]. */
   const nav = [
     ["index.html", "nav.home", null],
-    ["about.html", "nav.about", [["about.html", "nav.about", "About"], ["our-teams.html", "nav.ourTeams", "Our Teams"], ["gallery.html", "nav.gallery", "Gallery"], ["#", "nav.partnerships", "Collaboration & Partnerships"]]],
+    ["about.html", "nav.about", [["about.html", "nav.about", "About"], ["our-teams.html", "nav.ourTeams", "Our Teams"], ["gallery.html", "nav.gallery", "Gallery"], ["contact.html#contact-form", "nav.partnerships", "Collaboration & Partnerships"]]],
     ["academics.html", "nav.academics", [["academics.html#pathways", "acad.pathEyebrow", "Learning pathways"], ["academics.html#approach", "acad.approachEyebrow", "Our approach"], ["academics.html#languages", "acad.langEyebrow", "A multilingual community"]]],
     ["admissions.html", "nav.admissions", [["admissions.html#process", "adm.procEyebrow", "The process"], ["admissions.html#documents", "adm.prepEyebrow", "Before you apply"], ["admissions.html#admissions-form", "adm.formTitle", "Request admissions information"]]],
     ["news.html", "nav.news", null],
@@ -28,7 +28,7 @@
       `<a class="x-logo" href="index.html" aria-label="NODIFS home" data-i18n-aria="brand.home"><img src="images/logo/nodifs-crest.svg" alt=""></a>` +
       `<div class="x-tools">` +
         (social ? social.headerBar() : "") +
-        `<div class="language"><button id="language-toggle" class="language-toggle" aria-expanded="false" aria-haspopup="true">◎ <span id="language-current">English</span></button><div id="language-menu" class="language-menu" role="menu"></div></div>` +
+        `<div class="language"><button type="button" id="language-toggle" class="language-toggle" aria-expanded="false" aria-haspopup="true">◎ <span id="language-current">English</span></button><div id="language-menu" class="language-menu" role="menu"></div></div>` +
         `<button type="button" class="x-pill" id="nav-toggle" aria-expanded="false" aria-controls="x-menu" aria-label="Open navigation" data-i18n-aria="nav.open"><span>NODIFS</span><i aria-hidden="true"><b></b><b></b></i></button>` +
       `</div>` +
     `</div>` +
@@ -119,11 +119,19 @@
     else say(T("form.failed", "Sorry, your enquiry could not be sent. Please try again, or contact the school by WhatsApp or email."), "error");
   }));
 
-  /* ---------- Contact form (still a demonstration: shows a thank-you, sends nothing) ---------- */
-  document.querySelectorAll("form#contact-form").forEach(form => form.addEventListener("submit", e => {
+  /* ---------- Contact form: emails the message to the school (js/enquiry.js) ---------- */
+  document.querySelectorAll("form#contact-form").forEach(form => form.addEventListener("submit", async e => {
     e.preventDefault();
     const status = form.querySelector(".form-status");
-    if (status) status.textContent = window.NODIFSi18n ? window.NODIFSi18n.t("form.thanks", "Thank you. Your details have been recorded for this demo. Please contact the school directly to submit a real enquiry.") : "Thank you.";
-    form.reset();
+    const button = form.querySelector('button[type="submit"]');
+    const say = (text, state) => { if (status) { status.textContent = text; status.dataset.state = state; } };
+    if (!window.NODIFSenquiry) return say(T("form.contactFailed", "Sorry, your message could not be sent. Please try again, or contact the school by WhatsApp or email."), "error");
+    const f = new FormData(form);
+    if (button) button.disabled = true;
+    say(T("form.contactSending", "Sending your message…"), "sending");
+    const ok = await window.NODIFSenquiry.send({ name: f.get("name"), email: f.get("email"), topic: f.get("topic"), message: f.get("message"), source: "Contact form" });
+    if (button) button.disabled = false;
+    if (ok) { form.reset(); say(T("form.contactSent", "Thank you. Your message has been sent to the school. We will reply to the email address you gave."), "ok"); }
+    else say(T("form.contactFailed", "Sorry, your message could not be sent. Please try again, or contact the school by WhatsApp or email."), "error");
   }));
 })();

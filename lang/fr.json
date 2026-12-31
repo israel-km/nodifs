@@ -257,5 +257,8 @@
   "team.group.faculty": "Corps Enseignant & Éducateurs",
   "team.closeModal": "Fermer le profil",
   "team.sidebarTitle": "À propos de NODIFS",
-  "team.joinNote": "Vous souhaitez rejoindre notre équipe ?"
+  "team.joinNote": "Vous souhaitez rejoindre notre équipe ?",
+  "form.contactSending": "Envoi de votre message…",
+  "form.contactSent": "Merci. Votre message a bien été envoyé à l’école. Nous répondrons à l’adresse e-mail indiquée.",
+  "form.contactFailed": "Désolé, votre message n’a pas pu être envoyé. Veuillez réessayer ou contacter l’école par WhatsApp ou par e-mail."
 }

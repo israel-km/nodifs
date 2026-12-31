@@ -257,5 +257,8 @@
   "team.group.faculty": "教学与师资团队",
   "team.closeModal": "关闭简介",
   "team.sidebarTitle": "关于 NODIFS",
-  "team.joinNote": "想加入我们的团队吗？"
+  "team.joinNote": "想加入我们的团队吗？",
+  "form.contactSending": "正在发送您的消息…",
+  "form.contactSent": "感谢您！您的消息已发送至学校，我们将回复您填写的电子邮箱。",
+  "form.contactFailed": "抱歉，您的消息未能发送成功，请重试或通过 WhatsApp 或电子邮件联系学校。"
 }

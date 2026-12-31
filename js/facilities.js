@@ -52,7 +52,7 @@
     const v = btn.parentElement.querySelector("video");
     btn.addEventListener("click", () => {
       v.muted = !v.muted;
-      btn.textContent = v.muted ? "🔊" : "🔇";
+      btn.textContent = v.muted ? "🔇" : "🔊";
       btn.setAttribute("aria-pressed", String(!v.muted));
       if (!v.muted) v.play().catch(() => {});
     });
