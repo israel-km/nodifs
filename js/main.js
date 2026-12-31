@@ -20,6 +20,8 @@
   const pad = n => String(n + 1).padStart(2, "0");
 
   const social = window.NODIFSsocial;
+  const GLOBE_ICON = '<svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>';
+  const MAIL_ICON = '<svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>';
 
   /* ---------- Fixed bar + full-screen menu ---------- */
   const header = document.querySelector("#site-header");
@@ -28,7 +30,7 @@
       `<a class="x-logo" href="index.html" aria-label="NODIFS home" data-i18n-aria="brand.home"><img src="images/logo/nodifs-crest.svg" alt=""></a>` +
       `<div class="x-tools">` +
         (social ? social.headerBar() : "") +
-        `<div class="language"><button type="button" id="language-toggle" class="language-toggle" aria-expanded="false" aria-haspopup="true">◎ <span id="language-current">English</span></button><div id="language-menu" class="language-menu" role="menu"></div></div>` +
+        `<div class="language"><button type="button" id="language-toggle" class="language-toggle" aria-expanded="false" aria-haspopup="true">${GLOBE_ICON}<span id="language-current">English</span></button><div id="language-menu" class="language-menu" role="menu"></div></div>` +
         `<button type="button" class="x-pill" id="nav-toggle" aria-expanded="false" aria-controls="x-menu" aria-label="Open navigation" data-i18n-aria="nav.open"><span>NODIFS</span><i aria-hidden="true"><b></b><b></b></i></button>` +
       `</div>` +
     `</div>` +
@@ -42,7 +44,7 @@
           }).join("") +
         `</nav>` +
         (social ? social.menuRow() : "") +
-        `<div class="x-menu-small"><strong>Nova Dhech International</strong><span data-i18n="top.tagline">A bilingual education for a connected world</span><a href="mailto:novadhech@gmail.com">✉ novadhech@gmail.com</a><span data-i18n="footer.location">Kizungu Road, Kampala, Uganda · near Latitude 0°</span></div>` +
+        `<div class="x-menu-small"><strong>Nova Dhech International</strong><span data-i18n="top.tagline">A bilingual education for a connected world</span><a href="mailto:novadhech@gmail.com">${MAIL_ICON}novadhech@gmail.com</a><span data-i18n="footer.location">Kizungu Road, Kampala, Uganda · near Latitude 0°</span></div>` +
       `</div>` +
       `<div class="x-menu-side"><p class="x-label" data-i18n="footer.explore">Explore</p>` +
         nav.map(([url, key, children], k) =>
@@ -78,7 +80,7 @@
     `<footer class="site-footer"><div class="container footer-grid">` +
       `<div class="footer-brand"><a class="x-logo" href="index.html" aria-label="NODIFS home"><img src="images/logo/nodifs-crest.svg" alt=""></a><p data-i18n="footer.blurb">A bilingual French–English school community in Kampala, preparing learners for a world of possibility.</p></div>` +
       `<div class="footer-col"><h3 data-i18n="footer.explore">Explore</h3><a href="about.html" data-i18n="nav.about">About</a><a href="academics.html" data-i18n="nav.academics">Academics</a><a href="admissions.html" data-i18n="nav.admissions">Admissions</a><a href="news.html" data-i18n="nav.news">News & Events</a></div>` +
-      `<div class="footer-col"><h3 data-i18n="footer.contact">Contact us</h3><a href="mailto:novadhech@gmail.com">✉ novadhech@gmail.com</a><p data-i18n="footer.location">Kizungu Road, Kampala, Uganda · near Latitude 0°</p><a href="contact.html" data-i18n="nav.contact">Contact</a></div>` +
+      `<div class="footer-col"><h3 data-i18n="footer.contact">Contact us</h3><a href="mailto:novadhech@gmail.com">${MAIL_ICON}novadhech@gmail.com</a><p data-i18n="footer.location">Kizungu Road, Kampala, Uganda · near Latitude 0°</p><a href="contact.html" data-i18n="nav.contact">Contact</a></div>` +
       `<div class="footer-col"><h3 data-i18n="footer.social">Stay connected</h3><p data-i18n="footer.updates">Updates from our school community.</p><a href="news.html" data-i18n="footer.newsLink">News & events →</a></div>` +
     `</div>` +
     (social ? `<div class="container">${social.footerSection()}</div>` : "") +

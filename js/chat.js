@@ -9,6 +9,11 @@
   const SCHOOL = { email: "novadhech@gmail.com", phone: "+256 757 925173", whatsapp: "256757925173" };
   const AVATAR = "images/logo/nodifs-crest.svg";
   const VOICE = { en: "en-US", fr: "fr-FR", zh: "zh-CN" };
+  const VOL_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5ZM22 9l-6 6M16 9l6 6"/></svg>';
+  const VOL_ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5ZM15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+  const MIC_ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3M8 22h8"/></svg>';
+  const MIC_STOP = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></svg>';
+  const SEND_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg>';
 
   /* suggestion buttons: [topic, translation key of the label, English label] */
   const QUICK = [
@@ -138,15 +143,15 @@
     panel.setAttribute("aria-label", "NODIFS GPT assistant");
     panel.innerHTML =
       `<header class="chat-head"><div class="chat-avatar"><img src="${AVATAR}" alt=""></div><div class="chat-head-copy"><strong>NODIFS GPT</strong><small data-i18n="chat.status">Online · Ask me anything</small></div>` +
-      `<button type="button" class="voice-btn" id="chat-voice" data-i18n-aria="chat.voice" data-i18n-title="chat.voice" aria-label="Toggle voice replies" title="Toggle voice replies">🔇</button>` +
+      `<button type="button" class="voice-btn" id="chat-voice" data-i18n-aria="chat.voice" data-i18n-title="chat.voice" aria-label="Toggle voice replies" title="Toggle voice replies">${VOL_OFF}</button>` +
       `<button type="button" id="chat-close" data-i18n-aria="chat.close" aria-label="Close chat">×</button></header>` +
       `<div class="chat-messages" id="chat-messages" aria-live="polite"></div>` +
       `<div class="quick-replies" id="quick-replies"></div>` +
       `<div class="chat-error" id="chat-error" hidden></div>` +
       `<div class="chat-input-area"><div class="listening-pill" id="listening-pill" data-i18n="chat.listening">● Listening…</div>` +
-      `<div class="chat-input-row"><button class="mic-btn" id="chat-mic" type="button" data-i18n-aria="chat.mic" aria-label="Speak your question">🎙</button>` +
+      `<div class="chat-input-row"><button class="mic-btn" id="chat-mic" type="button" data-i18n-aria="chat.mic" aria-label="Speak your question">${MIC_ON}</button>` +
       `<textarea id="chat-input" rows="1" data-i18n-placeholder="chat.placeholder" data-i18n-aria="chat.inputAria" placeholder="Ask a question about NODIFS…" aria-label="Your message"></textarea>` +
-      `<button class="send-btn" id="chat-send" type="button" data-i18n-aria="chat.send" aria-label="Send message">➤</button></div>` +
+      `<button class="send-btn" id="chat-send" type="button" data-i18n-aria="chat.send" aria-label="Send message">${SEND_ICON}</button></div>` +
       `<p class="chat-disclaimer" data-i18n="chat.disclaimer">NODIFS GPT can make mistakes. Confirm important details with the school office.</p></div>`;
     document.body.appendChild(panel);
 
@@ -259,7 +264,7 @@
     document.addEventListener("keydown", e => { if (e.key === "Escape" && panel.classList.contains("open")) { closeChat(); button.focus(); } });
     panel.querySelector("#chat-voice").addEventListener("click", e => {
       voiceOn = !voiceOn;
-      e.currentTarget.textContent = voiceOn ? "🔊" : "🔇";
+      e.currentTarget.innerHTML = voiceOn ? VOL_ON : VOL_OFF;
       if (!voiceOn && "speechSynthesis" in window) speechSynthesis.cancel();
     });
     sendBtn.addEventListener("click", () => send());
@@ -288,7 +293,7 @@
           recognition.start();
           listening = true;
           panel.querySelector("#listening-pill").classList.add("active");
-          mic.textContent = "■";
+          mic.innerHTML = MIC_STOP;
         } catch (_) { showError(T("chat.voiceStart", "Voice input could not start. Please type your question instead.")); }
       });
     } else mic.hidden = true;
@@ -344,7 +349,7 @@
       listening = false;
       try { recognition?.stop(); } catch (_) { /* already stopped */ }
       panel.querySelector("#listening-pill").classList.remove("active");
-      mic.textContent = "🎙";
+      mic.innerHTML = MIC_ON;
     }
 
     /* the visitor switched language: relabel the panel and refresh the greeting if it is still the only message */

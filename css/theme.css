@@ -528,3 +528,12 @@ html.x-loading body:before{content:"";position:fixed;inset:0;z-index:190;backgro
 @media(max-width:380px){
  .footer-social-grid{grid-template-columns:1fr}
 }
+
+/* =====================================================================
+   INLINE SVG ICON BADGES (DARK THEME)
+   ===================================================================== */
+.value-card>span,.program-card>span{background:var(--surface2);border:1px solid var(--hair);color:var(--sky)}
+.map-placeholder>span{background:var(--surface);border:1px solid var(--hair);color:var(--sky)}
+.inline-icon{width:15px;height:15px;display:inline-block;vertical-align:-2px;margin-right:6px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.x-tools .language-toggle .inline-icon{margin-right:0}
+.news-thumb,.news-row-thumb,.article-emoji{background:linear-gradient(135deg,#0f1d3d 0%,#193672 60%,#1d2948 100%)}

@@ -10,6 +10,16 @@
   const T = (key, fallback) => (window.NODIFSi18n ? window.NODIFSi18n.t(key, fallback) : fallback);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+  const ICONS = {
+    campus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2 20 7H4l8-5Z"/></svg>',
+    globe: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>',
+    science: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v7.31L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45L14 9.31V2M8.5 2h7M7 16h10"/></svg>',
+    award: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
+    community: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>'
+  };
+  const renderIcon = a => `<span class="news-icon-badge" aria-hidden="true">${ICONS[a.icon] || ICONS.campus}</span>`;
+
   /* article text in the visitor's language (English if that translation is missing) */
   const loc = a => Object.assign({}, a, (a.translations && a.translations[lang()]) || {});
 
@@ -60,7 +70,7 @@
     if (!el) return;
     el.innerHTML = articles.slice(0, 3).map(raw => {
       const a = loc(raw);
-      return `<article class="news-card reveal visible"><div class="news-thumb" aria-hidden="true">${esc(a.emoji)}</div><div class="news-card-body">${meta(a)}<h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p><a class="text-link" href="news.html?id=${encodeURIComponent(a.id)}">${readMore()}</a></div></article>`;
+      return `<article class="news-card reveal visible"><div class="news-thumb" aria-hidden="true">${renderIcon(a)}</div><div class="news-card-body">${meta(a)}<h3>${esc(a.title)}</h3><p>${esc(a.excerpt)}</p><a class="text-link" href="news.html?id=${encodeURIComponent(a.id)}">${readMore()}</a></div></article>`;
     }).join("");
   }
 
@@ -74,7 +84,7 @@
     }
     el.innerHTML = list.map(raw => {
       const a = loc(raw);
-      return `<article class="news-row" role="button" tabindex="0" data-id="${esc(a.id)}" aria-label="${esc(a.title)}"><div class="news-row-thumb" aria-hidden="true">${esc(a.emoji)}</div><div class="news-row-content">${meta(a)}<h2>${esc(a.title)}</h2><p>${esc(a.excerpt)}</p><span class="text-link">${readMore()}</span></div></article>`;
+      return `<article class="news-row" role="button" tabindex="0" data-id="${esc(a.id)}" aria-label="${esc(a.title)}"><div class="news-row-thumb" aria-hidden="true">${renderIcon(a)}</div><div class="news-row-content">${meta(a)}<h2>${esc(a.title)}</h2><p>${esc(a.excerpt)}</p><span class="text-link">${readMore()}</span></div></article>`;
     }).join("");
     el.querySelectorAll(".news-row").forEach(row => {
       row.addEventListener("click", () => openArticle(row.dataset.id));
@@ -92,7 +102,7 @@
     if (!panel || !content) return;
     openId = id;
     content.className = "article-content";
-    content.innerHTML = `<div class="article-emoji">${esc(a.emoji)}</div>${meta(a)}<h1>${esc(a.title)}</h1><p class="article-body">${esc(a.body)}</p>`;
+    content.innerHTML = `<div class="article-emoji">${renderIcon(a)}</div>${meta(a)}<h1>${esc(a.title)}</h1><p class="article-body">${esc(a.body)}</p>`;
     panel.classList.add("open");
     panel.setAttribute("aria-hidden", "false");
     backdrop?.classList.add("open");
