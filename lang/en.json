@@ -260,5 +260,11 @@
   "team.joinNote": "Want to join our team?",
   "form.contactSending": "Sending your message…",
   "form.contactSent": "Thank you. Your message has been sent to the school. We will reply to the email address you gave.",
-  "form.contactFailed": "Sorry, your message could not be sent. Please try again, or contact the school by WhatsApp or email."
+  "form.contactFailed": "Sorry, your message could not be sent. Please try again, or contact the school by WhatsApp or email.",
+  "gallery.hint": "Drag to spin the globe · Tap any photo to view & download",
+  "gallery.download": "Download",
+  "gallery.close": "Close viewer",
+  "gallery.pause": "Pause rotation",
+  "gallery.play": "Resume rotation",
+  "gallery.viewPhoto": "View photo {n}"
 }

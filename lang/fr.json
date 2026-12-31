@@ -260,5 +260,11 @@
   "team.joinNote": "Vous souhaitez rejoindre notre équipe ?",
   "form.contactSending": "Envoi de votre message…",
   "form.contactSent": "Merci. Votre message a bien été envoyé à l’école. Nous répondrons à l’adresse e-mail indiquée.",
-  "form.contactFailed": "Désolé, votre message n’a pas pu être envoyé. Veuillez réessayer ou contacter l’école par WhatsApp ou par e-mail."
+  "form.contactFailed": "Désolé, votre message n’a pas pu être envoyé. Veuillez réessayer ou contacter l’école par WhatsApp ou par e-mail.",
+  "gallery.hint": "Faites glisser pour tourner le globe · Touchez une photo pour l’ouvrir et la télécharger",
+  "gallery.download": "Télécharger",
+  "gallery.close": "Fermer l’aperçu",
+  "gallery.pause": "Mettre en pause",
+  "gallery.play": "Reprendre la rotation",
+  "gallery.viewPhoto": "Voir la photo {n}"
 }
