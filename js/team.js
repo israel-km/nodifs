@@ -203,7 +203,7 @@
     if (activeEntry) populateModal(activeEntry);
   }
 
-  fetch("data/team.json")
+  fetch("data/team.json?v=20270101h")
     .then(r => { if (!r.ok) throw new Error("team.json"); return r.json(); })
     .then(people => {
       grid.classList.add("has-sections");
