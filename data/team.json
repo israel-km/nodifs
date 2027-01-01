@@ -244,5 +244,21 @@
       "fr": "Occupe le poste de ministre de la Santé au sein du gouvernement des élèves.",
       "zh": "担任学生自治会卫生部长。"
     }
+  },
+  {
+    "name": "Andy Timwa Eddy",
+    "group": "student-government",
+    "photo": "images/team/andy-timwa-eddy.jpg",
+    "photoPosition": "center 18%",
+    "role": {
+      "en": "Student Government Deputy Secretary",
+      "fr": "Secrétaire adjoint du gouvernement des élèves",
+      "zh": "学生自治会副秘书长"
+    },
+    "bio": {
+      "en": "Serves as Deputy Secretary of the Student Government.",
+      "fr": "Occupe le poste de secrétaire adjoint du gouvernement des élèves.",
+      "zh": "担任学生自治会副秘书长。"
+    }
   }
 ]
