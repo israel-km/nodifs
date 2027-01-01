@@ -436,5 +436,21 @@
       "fr": "Occupe le poste de présidente du gouvernement des élèves.",
       "zh": "担任学生自治会主席。"
     }
+  },
+  {
+    "name": "Kalonji Eli",
+    "group": "student-government",
+    "photo": "images/team/kalonji-eli.jpg",
+    "photoPosition": "center 18%",
+    "role": {
+      "en": "Student Government Minister of Education",
+      "fr": "Ministre de l’Éducation du gouvernement des élèves",
+      "zh": "学生自治会教育部长"
+    },
+    "bio": {
+      "en": "Serves as Minister of Education in the Student Government.",
+      "fr": "Occupe le poste de ministre de l’Éducation au sein du gouvernement des élèves.",
+      "zh": "担任学生自治会教育部长。"
+    }
   }
 ]
