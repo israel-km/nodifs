@@ -228,5 +228,21 @@
       "fr": "Occupe le poste de premier vice-président du gouvernement des élèves.",
       "zh": "担任学生自治会第一副主席。"
     }
+  },
+  {
+    "name": "Sebareme Isaro Abigaël",
+    "group": "student-government",
+    "photo": "images/team/sebareme-isaro-abigael.jpg",
+    "photoPosition": "center 18%",
+    "role": {
+      "en": "Student Government Minister of Health",
+      "fr": "Ministre de la Santé du gouvernement des élèves",
+      "zh": "学生自治会卫生部长"
+    },
+    "bio": {
+      "en": "Serves as Minister of Health in the Student Government.",
+      "fr": "Occupe le poste de ministre de la Santé au sein du gouvernement des élèves.",
+      "zh": "担任学生自治会卫生部长。"
+    }
   }
 ]
