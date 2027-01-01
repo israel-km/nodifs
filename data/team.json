@@ -452,5 +452,21 @@
       "fr": "Occupe le poste de ministre de l’Éducation au sein du gouvernement des élèves.",
       "zh": "担任学生自治会教育部长。"
     }
+  },
+  {
+    "name": "Mbayu Israel",
+    "group": "student-government",
+    "photo": "images/team/mbayu-israel.jpg",
+    "photoPosition": "center 18%",
+    "role": {
+      "en": "Student Government Minister of Communication",
+      "fr": "Ministre de la Communication du gouvernement des élèves",
+      "zh": "学生自治会宣传部长"
+    },
+    "bio": {
+      "en": "Serves as Minister of Communication in the Student Government.",
+      "fr": "Occupe le poste de ministre de la Communication au sein du gouvernement des élèves.",
+      "zh": "担任学生自治会宣传部长。"
+    }
   }
 ]
