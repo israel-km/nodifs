@@ -78,6 +78,7 @@
   {
     "name": "Salama Dhech Aschbelle",
     "group": "student-government",
+    "level": "maternelle",
     "photo": "images/team/salama-dhech-aschbelle.jpg",
     "photoPosition": "center 18%",
     "role": {
@@ -216,6 +217,7 @@
   {
     "name": "Nzanzu Musavuli Matthayus",
     "group": "student-government",
+    "level": "secondary",
     "photo": "images/team/nzanzu-musavuli-matthayus.jpg",
     "photoPosition": "center 18%",
     "role": {
@@ -232,6 +234,7 @@
   {
     "name": "Sebareme Isaro Abigaël",
     "group": "student-government",
+    "level": "secondary",
     "photo": "images/team/sebareme-isaro-abigael.jpg",
     "photoPosition": "center 18%",
     "role": {
@@ -248,6 +251,7 @@
   {
     "name": "Andy Timwa Eddy",
     "group": "student-government",
+    "level": "secondary",
     "photo": "images/team/andy-timwa-eddy.jpg",
     "photoPosition": "center 18%",
     "role": {
@@ -264,6 +268,7 @@
   {
     "name": "Bigeyo Lucas",
     "group": "student-government",
+    "level": "primary",
     "photo": "images/team/bigeyo-lucas.jpg",
     "photoPosition": "center 18%",
     "role": {
@@ -280,6 +285,7 @@
   {
     "name": "Aridi Souzane Shanez",
     "group": "student-government",
+    "level": "secondary",
     "photo": "images/team/aridi-souzane-shanez.jpg",
     "photoPosition": "center 18%",
     "role": {
@@ -296,6 +302,7 @@
   {
     "name": "Makunda Bendela Eden",
     "group": "student-government",
+    "level": "secondary",
     "photo": "images/team/makunda-bendela-eden.jpg",
     "photoPosition": "center 18%",
     "role": {
@@ -312,6 +319,7 @@
   {
     "name": "Ingrid Sangatiya",
     "group": "student-government",
+    "level": "secondary",
     "photo": "images/team/ingrid-sangatiya.jpg",
     "photoPosition": "center 18%",
     "role": {
@@ -328,6 +336,7 @@
   {
     "name": "Katembo Silusawa Jean-Luc",
     "group": "student-government",
+    "level": "secondary",
     "photo": "images/team/katembo-silusawa-jean-luc.jpg",
     "photoPosition": "center 18%",
     "role": {
@@ -344,6 +353,7 @@
   {
     "name": "Alpha Tuyeya Mwamba",
     "group": "student-government",
+    "level": "secondary",
     "photo": "images/team/alpha-tuyeya-mwamba.jpg",
     "photoPosition": "center 18%",
     "role": {
@@ -360,6 +370,7 @@
   {
     "name": "Igega Burume Plamedie",
     "group": "student-government",
+    "level": "secondary",
     "photo": "images/team/igega-burume-plamedie.jpg",
     "photoPosition": "center 18%",
     "role": {
@@ -376,6 +387,7 @@
   {
     "name": "Daniel Kalonji",
     "group": "student-government",
+    "level": "secondary",
     "photo": "images/team/daniel-kalonji.jpg",
     "photoPosition": "center 18%",
     "role": {
@@ -392,6 +404,7 @@
   {
     "name": "Masudi Aridja Charlotte",
     "group": "student-government",
+    "level": "secondary",
     "photo": "images/team/masudi-aridja-charlotte.jpg",
     "photoPosition": "center 18%",
     "role": {
@@ -408,6 +421,7 @@
   {
     "name": "Maliba Alimasi Priscillia",
     "group": "student-government",
+    "level": "primary",
     "photo": "images/team/maliba-alimasi-priscillia.jpg",
     "photoPosition": "center 18%",
     "role": {
@@ -424,6 +438,7 @@
   {
     "name": "Sambu Nepa Marie-Astride",
     "group": "student-government",
+    "level": "primary",
     "photo": "images/team/sambu-nepa-marie-astride.jpg",
     "photoPosition": "center 18%",
     "role": {
@@ -440,6 +455,7 @@
   {
     "name": "Kalonji Eli",
     "group": "student-government",
+    "level": "primary",
     "photo": "images/team/kalonji-eli.jpg",
     "photoPosition": "center 18%",
     "role": {
@@ -456,6 +472,7 @@
   {
     "name": "Mbayu Israel",
     "group": "student-government",
+    "level": "primary",
     "photo": "images/team/mbayu-israel.jpg",
     "photoPosition": "center 18%",
     "role": {
@@ -472,6 +489,7 @@
   {
     "name": "Banauho Anne",
     "group": "student-government",
+    "level": "primary",
     "photo": "images/team/banauho-anne.jpg",
     "photoPosition": "center 18%",
     "role": {
@@ -488,6 +506,7 @@
   {
     "name": "Suhene Landry",
     "group": "student-government",
+    "level": "secondary",
     "photo": "images/team/suhene-landry.jpg",
     "photoPosition": "center 18%",
     "role": {
@@ -504,6 +523,7 @@
   {
     "name": "Kashira Christine",
     "group": "student-government",
+    "level": "primary",
     "photo": "images/team/kashira-christine.jpg",
     "photoPosition": "center 18%",
     "role": {

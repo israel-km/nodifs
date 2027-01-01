@@ -13,6 +13,11 @@
     { id: "student-government", key: "team.group.studentGovernment", fallback: "Student Government" }
   ];
   const GROUP_IDS = new Set(GROUPS.map(g => g.id));
+  const STUDENT_LEVELS = [
+    { id: "maternelle", key: "team.level.maternelle", fallback: "Maternelle" },
+    { id: "primary", key: "team.level.primary", fallback: "Primary" },
+    { id: "secondary", key: "team.level.secondary", fallback: "Secondary" }
+  ];
 
   const T = (key, fallback) => (window.NODIFSi18n && window.NODIFSi18n.t && window.NODIFSi18n.t(key)) || fallback;
   const lang = () => document.documentElement.lang || "en";
@@ -22,6 +27,7 @@
 
   let entries = [];
   let sectionHeads = [];
+  let studentLevelHeads = [];
   let activeEntry = null;
   let lastTrigger = null;
 
@@ -171,6 +177,9 @@
     sectionHeads.forEach(({ def, titleEl }) => {
       titleEl.textContent = T(def.key, def.fallback);
     });
+    studentLevelHeads.forEach(({ def, titleEl }) => {
+      titleEl.textContent = T(def.key, def.fallback);
+    });
     entries.forEach(entry => {
       const role = pick(entry.person.role, code);
       entry.roleEl.textContent = role;
@@ -194,6 +203,7 @@
 
       entries = [];
       sectionHeads = [];
+      studentLevelHeads = [];
       const fragments = [];
 
       GROUPS.forEach(def => {
@@ -201,14 +211,39 @@
         if (!members || !members.length) return;
 
         if (def.id === "student-government" && studentGovernmentGrid) {
-          const cardsGrid = document.createElement("div");
-          cardsGrid.className = "team-cards-grid";
-          members.forEach((person, idx) => {
-            const entry = buildCard(person, def, idx);
-            entries.push(entry);
-            cardsGrid.appendChild(entry.card);
+          const fragments = [];
+          STUDENT_LEVELS.forEach(level => {
+            const levelMembers = members.filter(person => person.level === level.id);
+            if (!levelMembers.length) return;
+
+            const levelSection = document.createElement("section");
+            levelSection.className = "team-section";
+            levelSection.dataset.level = level.id;
+
+            const header = document.createElement("header");
+            header.className = "team-section-header";
+            const titleEl = document.createElement("h3");
+            titleEl.className = "team-section-title";
+            titleEl.textContent = T(level.key, level.fallback);
+            studentLevelHeads.push({ def: level, titleEl });
+            const accent = document.createElement("div");
+            accent.className = "title-accent";
+            accent.setAttribute("aria-hidden", "true");
+            header.append(titleEl, accent);
+
+            const cardsGrid = document.createElement("div");
+            cardsGrid.className = "team-cards-grid";
+            levelMembers.forEach((person, idx) => {
+              const entry = buildCard(person, def, idx);
+              entries.push(entry);
+              cardsGrid.appendChild(entry.card);
+            });
+
+            levelSection.append(header, cardsGrid);
+            fragments.push(levelSection);
           });
-          studentGovernmentGrid.replaceChildren(cardsGrid);
+          studentGovernmentGrid.classList.add("has-sections");
+          studentGovernmentGrid.replaceChildren(...fragments);
           return;
         }
 
