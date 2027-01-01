@@ -24,6 +24,18 @@
   const pick = (obj, code) => (obj && (obj[code] || obj.en)) || "";
   const initials = name => name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
   const arrowSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const studentHierarchyRank = person => {
+    const role = person.role && person.role.en ? person.role.en : "";
+    if (/^Student Government President$/.test(role)) return 10;
+    if (/First Vice-President/.test(role)) return 20;
+    if (/Second Vice-President/.test(role)) return 30;
+    if (/^Student Government Vice-President$/.test(role)) return 40;
+    if (/Secretary General/.test(role)) return 50;
+    if (/Deputy Secretary/.test(role)) return 60;
+    if (/Deputy Minister/.test(role) || /Vice-Minister/.test(role)) return 80;
+    if (/Minister/.test(role)) return 70;
+    return 90;
+  };
 
   let entries = [];
   let sectionHeads = [];
@@ -213,7 +225,10 @@
         if (def.id === "student-government" && studentGovernmentGrid) {
           const fragments = [];
           STUDENT_LEVELS.forEach(level => {
-            const levelMembers = members.filter(person => person.level === level.id);
+            const levelMembers = members
+              .filter(person => person.level === level.id)
+              .slice()
+              .sort((a, b) => studentHierarchyRank(a) - studentHierarchyRank(b) || a.name.localeCompare(b.name));
             if (!levelMembers.length) return;
 
             const levelSection = document.createElement("section");
