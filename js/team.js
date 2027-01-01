@@ -3,6 +3,7 @@
    for "Read More" and full EN / FR / ZH language switching. */
 (() => {
   const grid = document.querySelector("#team-grid");
+  const studentGovernmentGrid = document.querySelector("#student-government-grid");
   if (!grid) return;
 
   const GROUPS = [
@@ -198,6 +199,18 @@
       GROUPS.forEach(def => {
         const members = buckets.get(def.id);
         if (!members || !members.length) return;
+
+        if (def.id === "student-government" && studentGovernmentGrid) {
+          const cardsGrid = document.createElement("div");
+          cardsGrid.className = "team-cards-grid";
+          members.forEach((person, idx) => {
+            const entry = buildCard(person, def, idx);
+            entries.push(entry);
+            cardsGrid.appendChild(entry.card);
+          });
+          studentGovernmentGrid.replaceChildren(cardsGrid);
+          return;
+        }
 
         const section = document.createElement("section");
         section.className = "team-section";
