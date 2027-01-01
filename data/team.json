@@ -372,5 +372,21 @@
       "fr": "Occupe le poste de deuxième vice-présidente du gouvernement des élèves.",
       "zh": "担任学生自治会第二副主席。"
     }
+  },
+  {
+    "name": "Daniel Kalonji",
+    "group": "student-government",
+    "photo": "images/team/daniel-kalonji.jpg",
+    "photoPosition": "center 18%",
+    "role": {
+      "en": "Student Government Minister of Communication and Spokesperson",
+      "fr": "Ministre de la Communication et porte-parole du gouvernement des élèves",
+      "zh": "学生自治会宣传部长兼发言人"
+    },
+    "bio": {
+      "en": "Serves as Minister of Communication and Government Spokesperson.",
+      "fr": "Occupe le poste de ministre de la Communication et de porte-parole du gouvernement des élèves.",
+      "zh": "担任学生自治会宣传部长兼发言人。"
+    }
   }
 ]
