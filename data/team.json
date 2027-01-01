@@ -404,5 +404,21 @@
       "fr": "Occupe le poste de vice-ministre des Finances au sein du gouvernement des élèves.",
       "zh": "担任学生自治会财政部副部长。"
     }
+  },
+  {
+    "name": "Maliba Alimasi Priscillia",
+    "group": "student-government",
+    "photo": "images/team/maliba-alimasi-priscillia.jpg",
+    "photoPosition": "center 18%",
+    "role": {
+      "en": "Student Government Vice-President",
+      "fr": "Vice-présidente du gouvernement des élèves",
+      "zh": "学生自治会副主席"
+    },
+    "bio": {
+      "en": "Serves as Vice-President of the Student Government.",
+      "fr": "Occupe le poste de vice-présidente du gouvernement des élèves.",
+      "zh": "担任学生自治会副主席。"
+    }
   }
 ]
