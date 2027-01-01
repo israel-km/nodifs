@@ -308,5 +308,21 @@
       "fr": "Occupe le poste de secrétaire général du gouvernement des élèves.",
       "zh": "担任学生自治会秘书长。"
     }
+  },
+  {
+    "name": "Ingrid Sangatiya",
+    "group": "student-government",
+    "photo": "images/team/ingrid-sangatiya.jpg",
+    "photoPosition": "center 18%",
+    "role": {
+      "en": "Student Government Deputy Minister of Health",
+      "fr": "Vice-ministre de la Santé du gouvernement des élèves",
+      "zh": "学生自治会卫生部副部长"
+    },
+    "bio": {
+      "en": "Serves as Deputy Minister of Health in the Student Government.",
+      "fr": "Occupe le poste de vice-ministre de la Santé au sein du gouvernement des élèves.",
+      "zh": "担任学生自治会卫生部副部长。"
+    }
   }
 ]
