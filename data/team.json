@@ -356,5 +356,21 @@
       "fr": "Occupe le poste de ministre de la Justice et des Affaires sociales au sein du gouvernement des élèves.",
       "zh": "担任学生自治会司法与社会事务部长。"
     }
+  },
+  {
+    "name": "Igega Burume Plamedie",
+    "group": "student-government",
+    "photo": "images/team/igega-burume-plamedie.jpg",
+    "photoPosition": "center 18%",
+    "role": {
+      "en": "Student Government Second Vice-President",
+      "fr": "Deuxième vice-présidente du gouvernement des élèves",
+      "zh": "学生自治会第二副主席"
+    },
+    "bio": {
+      "en": "Serves as Second Vice-President of the Student Government.",
+      "fr": "Occupe le poste de deuxième vice-présidente du gouvernement des élèves.",
+      "zh": "担任学生自治会第二副主席。"
+    }
   }
 ]
