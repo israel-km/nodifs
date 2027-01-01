@@ -76,6 +76,22 @@
     }
   },
   {
+    "name": "Salama Dhech Aschbelle",
+    "group": "student-government",
+    "photo": "images/team/salama-dhech-aschbelle.jpg",
+    "photoPosition": "center 18%",
+    "role": {
+      "en": "Maternelle Student Government President",
+      "fr": "Présidente du gouvernement des élèves (Maternelle)",
+      "zh": "幼儿园学生自治会主席"
+    },
+    "bio": {
+      "en": "Represents the Maternelle section in the student government.",
+      "fr": "Représente la section maternelle au sein du gouvernement des élèves.",
+      "zh": "在学生自治会中代表幼儿园（Maternelle）学部。"
+    }
+  },
+  {
     "name": "Eden Mantekila Ntinani",
     "group": "leadership",
     "photo": "images/team/eden-mantekila.jpg",

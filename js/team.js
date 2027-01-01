@@ -8,7 +8,8 @@
   const GROUPS = [
     { id: "executive", key: "team.group.executive", fallback: "Executive Leadership" },
     { id: "leadership", key: "team.group.leadership", fallback: "School Leadership & Administration" },
-    { id: "faculty", key: "team.group.faculty", fallback: "Faculty & Teaching Staff" }
+    { id: "faculty", key: "team.group.faculty", fallback: "Faculty & Teaching Staff" },
+    { id: "student-government", key: "team.group.studentGovernment", fallback: "Student Government" }
   ];
   const GROUP_IDS = new Set(GROUPS.map(g => g.id));
 
