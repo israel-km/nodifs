@@ -420,5 +420,21 @@
       "fr": "Occupe le poste de vice-présidente du gouvernement des élèves.",
       "zh": "担任学生自治会副主席。"
     }
+  },
+  {
+    "name": "Sambu Nepa Marie-Astride",
+    "group": "student-government",
+    "photo": "images/team/sambu-nepa-marie-astride.jpg",
+    "photoPosition": "center 18%",
+    "role": {
+      "en": "Student Government President",
+      "fr": "Présidente du gouvernement des élèves",
+      "zh": "学生自治会主席"
+    },
+    "bio": {
+      "en": "Serves as President of the Student Government.",
+      "fr": "Occupe le poste de présidente du gouvernement des élèves.",
+      "zh": "担任学生自治会主席。"
+    }
   }
 ]
