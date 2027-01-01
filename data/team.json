@@ -276,5 +276,21 @@
       "fr": "Occupe le poste de premier vice-président du gouvernement des élèves.",
       "zh": "担任学生自治会第一副主席。"
     }
+  },
+  {
+    "name": "Aridi Souzane Shanez",
+    "group": "student-government",
+    "photo": "images/team/aridi-souzane-shanez.jpg",
+    "photoPosition": "center 18%",
+    "role": {
+      "en": "Student Government Minister of Finance",
+      "fr": "Ministre des Finances du gouvernement des élèves",
+      "zh": "学生自治会财政部长"
+    },
+    "bio": {
+      "en": "Serves as Minister of Finance in the Student Government.",
+      "fr": "Occupe le poste de ministre des Finances au sein du gouvernement des élèves.",
+      "zh": "担任学生自治会财政部长。"
+    }
   }
 ]
