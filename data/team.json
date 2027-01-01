@@ -388,5 +388,21 @@
       "fr": "Occupe le poste de ministre de la Communication et de porte-parole du gouvernement des élèves.",
       "zh": "担任学生自治会宣传部长兼发言人。"
     }
+  },
+  {
+    "name": "Masudi Aridja Charlotte",
+    "group": "student-government",
+    "photo": "images/team/masudi-aridja-charlotte.jpg",
+    "photoPosition": "center 18%",
+    "role": {
+      "en": "Student Government Deputy Minister of Finance",
+      "fr": "Vice-ministre des Finances du gouvernement des élèves",
+      "zh": "学生自治会财政部副部长"
+    },
+    "bio": {
+      "en": "Serves as Deputy Minister of Finance in the Student Government.",
+      "fr": "Occupe le poste de vice-ministre des Finances au sein du gouvernement des élèves.",
+      "zh": "担任学生自治会财政部副部长。"
+    }
   }
 ]
