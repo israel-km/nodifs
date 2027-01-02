@@ -26,10 +26,10 @@
   const arrowSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const studentHierarchyRank = person => {
     const role = person.role && person.role.en ? person.role.en : "";
-    if (/^Student Government President$/.test(role)) return 10;
     if (/First Vice-President/.test(role)) return 20;
     if (/Second Vice-President/.test(role)) return 30;
-    if (/^Student Government Vice-President$/.test(role)) return 40;
+    if (/Vice-President/.test(role)) return 40;
+    if (/President/.test(role)) return 10;
     if (/Secretary General/.test(role)) return 50;
     if (/Deputy Secretary/.test(role)) return 60;
     if (/Deputy Minister/.test(role) || /Vice-Minister/.test(role)) return 80;
@@ -203,7 +203,7 @@
     if (activeEntry) populateModal(activeEntry);
   }
 
-  fetch("data/team.json?v=20270101h")
+  fetch("data/team.json?v=20270102a")
     .then(r => { if (!r.ok) throw new Error("team.json"); return r.json(); })
     .then(people => {
       grid.classList.add("has-sections");
@@ -246,15 +246,26 @@
             accent.setAttribute("aria-hidden", "true");
             header.append(titleEl, accent);
 
-            const cardsGrid = document.createElement("div");
-            cardsGrid.className = "team-cards-grid";
-            levelMembers.forEach((person, idx) => {
-              const entry = buildCard(person, def, idx);
-              entries.push(entry);
-              cardsGrid.appendChild(entry.card);
+            const rankRows = new Map();
+            levelMembers.forEach(person => {
+              const rank = studentHierarchyRank(person);
+              if (!rankRows.has(rank)) rankRows.set(rank, []);
+              rankRows.get(rank).push(person);
             });
 
-            levelSection.append(header, cardsGrid);
+            let cardIndex = 0;
+            rankRows.forEach(peopleAtRank => {
+              const cardsGrid = document.createElement("div");
+              cardsGrid.className = "team-cards-grid";
+              peopleAtRank.forEach(person => {
+                const entry = buildCard(person, def, cardIndex++);
+                entries.push(entry);
+                cardsGrid.appendChild(entry.card);
+              });
+              levelSection.appendChild(cardsGrid);
+            });
+
+            levelSection.prepend(header);
             fragments.push(levelSection);
           });
           studentGovernmentGrid.classList.add("has-sections");
