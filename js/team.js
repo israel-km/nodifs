@@ -18,6 +18,14 @@
     { id: "primary", key: "team.level.primary", fallback: "Primary" },
     { id: "secondary", key: "team.level.secondary", fallback: "Secondary" }
   ];
+  const STUDENT_TIERS = [
+    { id: "president", key: "team.rank.president", fallback: "President" },
+    { id: "vice-presidents", key: "team.rank.vicePresidents", fallback: "Vice-Presidents" },
+    { id: "secretariat", key: "team.rank.secretariat", fallback: "Secretariat" },
+    { id: "ministers", key: "team.rank.ministers", fallback: "Ministers" },
+    { id: "deputy-ministers", key: "team.rank.deputyMinisters", fallback: "Deputy Ministers" },
+    { id: "members", key: "team.group.studentGovernment", fallback: "Student Government" }
+  ];
 
   const T = (key, fallback) => (window.NODIFSi18n && window.NODIFSi18n.t && window.NODIFSi18n.t(key)) || fallback;
   const lang = () => document.documentElement.lang || "en";
@@ -36,10 +44,20 @@
     if (/Minister/.test(role)) return 70;
     return 90;
   };
+  const studentHierarchyTier = person => {
+    const r = studentHierarchyRank(person);
+    if (r === 10) return "president";
+    if (r >= 20 && r <= 40) return "vice-presidents";
+    if (r === 50 || r === 60) return "secretariat";
+    if (r === 70) return "ministers";
+    if (r === 80) return "deputy-ministers";
+    return "members";
+  };
 
   let entries = [];
   let sectionHeads = [];
   let studentLevelHeads = [];
+  let studentTierHeads = [];
   let activeEntry = null;
   let lastTrigger = null;
 
@@ -192,6 +210,9 @@
     studentLevelHeads.forEach(({ def, titleEl }) => {
       titleEl.textContent = T(def.key, def.fallback);
     });
+    studentTierHeads.forEach(({ def, labelEl }) => {
+      labelEl.textContent = T(def.key, def.fallback);
+    });
     entries.forEach(entry => {
       const role = pick(entry.person.role, code);
       entry.roleEl.textContent = role;
@@ -203,7 +224,68 @@
     if (activeEntry) populateModal(activeEntry);
   }
 
-  fetch("data/team.json?v=20270102a")
+  function renderStudentGovernmentLevels(members, groupDef) {
+    const sgFragments = [];
+    STUDENT_LEVELS.forEach(level => {
+      const levelMembers = members
+        .filter(person => person.level === level.id)
+        .slice()
+        .sort((a, b) => studentHierarchyRank(a) - studentHierarchyRank(b) || a.name.localeCompare(b.name));
+      if (!levelMembers.length) return;
+
+      const levelSection = document.createElement("section");
+      levelSection.className = "team-section sg-level-section";
+      levelSection.dataset.level = level.id;
+
+      const header = document.createElement("header");
+      header.className = "team-section-header";
+      const titleEl = document.createElement("h3");
+      titleEl.className = "team-section-title";
+      titleEl.textContent = T(level.key, level.fallback);
+      studentLevelHeads.push({ def: level, titleEl });
+      const accent = document.createElement("div");
+      accent.className = "title-accent";
+      accent.setAttribute("aria-hidden", "true");
+      header.append(titleEl, accent);
+      levelSection.appendChild(header);
+
+      const tiersWrap = document.createElement("div");
+      tiersWrap.className = "sg-tiers";
+
+      let cardIndex = 0;
+      STUDENT_TIERS.forEach(tier => {
+        const tierMembers = levelMembers.filter(person => studentHierarchyTier(person) === tier.id);
+        if (!tierMembers.length) return;
+
+        const tierEl = document.createElement("div");
+        tierEl.className = "sg-tier";
+        tierEl.dataset.tier = tier.id;
+
+        const labelEl = document.createElement("p");
+        labelEl.className = "sg-tier-label";
+        labelEl.textContent = T(tier.key, tier.fallback);
+        studentTierHeads.push({ def: tier, labelEl });
+
+        const cardsGrid = document.createElement("div");
+        cardsGrid.className = "team-cards-grid sg-tier-grid";
+        cardsGrid.dataset.count = String(Math.min(tierMembers.length, 3));
+        tierMembers.forEach(person => {
+          const entry = buildCard(person, groupDef, cardIndex++);
+          entries.push(entry);
+          cardsGrid.appendChild(entry.card);
+        });
+
+        tierEl.append(labelEl, cardsGrid);
+        tiersWrap.appendChild(tierEl);
+      });
+
+      levelSection.appendChild(tiersWrap);
+      sgFragments.push(levelSection);
+    });
+    return sgFragments;
+  }
+
+  fetch("data/team.json?v=20270102b")
     .then(r => { if (!r.ok) throw new Error("team.json"); return r.json(); })
     .then(people => {
       grid.classList.add("has-sections");
@@ -216,60 +298,37 @@
       entries = [];
       sectionHeads = [];
       studentLevelHeads = [];
+      studentTierHeads = [];
       const fragments = [];
 
       GROUPS.forEach(def => {
         const members = buckets.get(def.id);
         if (!members || !members.length) return;
 
-        if (def.id === "student-government" && studentGovernmentGrid) {
-          const fragments = [];
-          STUDENT_LEVELS.forEach(level => {
-            const levelMembers = members
-              .filter(person => person.level === level.id)
-              .slice()
-              .sort((a, b) => studentHierarchyRank(a) - studentHierarchyRank(b) || a.name.localeCompare(b.name));
-            if (!levelMembers.length) return;
-
-            const levelSection = document.createElement("section");
-            levelSection.className = "team-section";
-            levelSection.dataset.level = level.id;
-
-            const header = document.createElement("header");
-            header.className = "team-section-header";
-            const titleEl = document.createElement("h3");
-            titleEl.className = "team-section-title";
-            titleEl.textContent = T(level.key, level.fallback);
-            studentLevelHeads.push({ def: level, titleEl });
-            const accent = document.createElement("div");
-            accent.className = "title-accent";
-            accent.setAttribute("aria-hidden", "true");
-            header.append(titleEl, accent);
-
-            const rankRows = new Map();
-            levelMembers.forEach(person => {
-              const rank = studentHierarchyRank(person);
-              if (!rankRows.has(rank)) rankRows.set(rank, []);
-              rankRows.get(rank).push(person);
-            });
-
-            let cardIndex = 0;
-            rankRows.forEach(peopleAtRank => {
-              const cardsGrid = document.createElement("div");
-              cardsGrid.className = "team-cards-grid";
-              peopleAtRank.forEach(person => {
-                const entry = buildCard(person, def, cardIndex++);
-                entries.push(entry);
-                cardsGrid.appendChild(entry.card);
-              });
-              levelSection.appendChild(cardsGrid);
-            });
-
-            levelSection.prepend(header);
-            fragments.push(levelSection);
-          });
-          studentGovernmentGrid.classList.add("has-sections");
-          studentGovernmentGrid.replaceChildren(...fragments);
+        if (def.id === "student-government") {
+          const sgFragments = renderStudentGovernmentLevels(members, def);
+          if (studentGovernmentGrid) {
+            studentGovernmentGrid.classList.add("has-sections");
+            studentGovernmentGrid.replaceChildren(...sgFragments);
+          } else {
+            const sgWrapper = document.createElement("section");
+            sgWrapper.className = "team-section sg-wrapper";
+            sgWrapper.dataset.group = def.id;
+            const sgHeader = document.createElement("header");
+            sgHeader.className = "team-section-header";
+            const sgTitle = document.createElement("h3");
+            sgTitle.className = "team-section-title";
+            const sgAccent = document.createElement("div");
+            sgAccent.className = "title-accent";
+            sgAccent.setAttribute("aria-hidden", "true");
+            sgHeader.append(sgTitle, sgAccent);
+            sectionHeads.push({ def, titleEl: sgTitle });
+            const sgInner = document.createElement("div");
+            sgInner.className = "team-grid has-sections";
+            sgInner.append(...sgFragments);
+            sgWrapper.append(sgHeader, sgInner);
+            fragments.push(sgWrapper);
+          }
           return;
         }
 

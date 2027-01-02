@@ -302,6 +302,9 @@ html.x-loading body:before{content:"";position:fixed;inset:0;z-index:190;backgro
 .team-sidebar-nav a.active{background:#7fb2ff18;color:var(--sky)}
 .team-sidebar-nav a.active:before{background:var(--sky)}
 .team-section-title{color:var(--text)}
+.sg-wrapper{border-top-color:var(--hair)}
+.sg-tier-label{color:var(--dim)}
+.sg-tier-label:before,.sg-tier-label:after{background:var(--hair)}
 .title-accent{background:linear-gradient(90deg,var(--sky),var(--accent))}
 .staff-modal{background:var(--surface);border:1px solid var(--hair);color:var(--ink);box-shadow:0 28px 80px rgba(0,0,0,.68)}
 .staff-modal-close{background:var(--surface2);border-color:var(--hair);color:var(--text)}
